@@ -17,7 +17,7 @@ public class CartFrame extends JFrame {
         this.originalQuantity = product.getQuantity(); // Αποθήκευση της αρχικής ποσότητας
         this.productManager = productManager;
 
-        // Αποθήκευση της αρχικής ποσότητας στον ProductManager
+         // Αποθήκευση της αρχικής ποσότητας στον ProductManager
         productManager.addOriginalQuantity(this.originalQuantity);
 
         setTitle("Προσθήκη στο Καλάθι");

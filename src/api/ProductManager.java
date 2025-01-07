@@ -34,7 +34,7 @@ public class ProductManager {
         this.userManager = userManager;
         this.cart = new ArrayList<>(); // Αρχικοποίηση του καλαθιού
         loadProducts(); // Φορτώνουμε τα προϊόντα από το αρχείο
-    }
+     }
 
     /**
      * Επιστρέφει τον διαχειριστή χρηστών (UserManager).

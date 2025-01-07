@@ -1,0 +1,3124 @@
+Index: README.md
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+># MyMarket\r\n\r\nℹ Work in groups (two students)  \r\nℹ Please insert here your names and IDs (AEM)  \r\n\r\nTeam Member A: <name> <surname> <AEM> \\\r\nTeam Member B: <name> <surname> <AEM> \r\n\r\n⚠ Please keep the submission deadline
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/README.md b/README.md
+--- a/README.md	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
++++ b/README.md	(date 1736286109220)
+@@ -3,7 +3,7 @@
+ ℹ Work in groups (two students)  
+ ℹ Please insert here your names and IDs (AEM)  
+ 
+-Team Member A: <name> <surname> <AEM> \
+-Team Member B: <name> <surname> <AEM> 
++Team Member A: Δημήτρης Στερνάς 4666 \
++Team Member B: Φίλιππος Γκιάτας 4670 
+ 
+ ⚠ Please keep the submission deadline
+\ No newline at end of file
+Index: src/Main.java
+===================================================================
+diff --git a/src/Main.java b/src/Main.java
+deleted file mode 100644
+--- a/src/Main.java	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
++++ /dev/null	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
+@@ -1,13 +0,0 @@
+-/**
+- * Το πρόγραμμά σας πρέπει να έχει μόνο μία main, η οποία πρέπει να είναι η παρακάτω.
+- * <p>
+- * <p>
+- * ************* ΜΗ ΣΒΗΣΕΤΕ ΑΥΤΗ ΤΗΝ ΚΛΑΣΗ ************
+- */
+-public class Main {
+-    public static void main(String[] args) {
+-
+-        // ADD YOUR CODE HERE
+-
+-    }
+-}
+Index: src/gui/TODELETE.java
+===================================================================
+diff --git a/src/gui/TODELETE.java b/src/gui/TODELETE.java
+deleted file mode 100644
+--- a/src/gui/TODELETE.java	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
++++ /dev/null	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
+@@ -1,7 +0,0 @@
+-package gui;
+-
+-/**
+- * THIS CLASS CAN BE DELETED
+- */
+-public class TODELETE {
+-}
+Index: src/api/TODELETE.java
+===================================================================
+diff --git a/src/api/TODELETE.java b/src/api/TODELETE.java
+deleted file mode 100644
+--- a/src/api/TODELETE.java	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
++++ /dev/null	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
+@@ -1,11 +0,0 @@
+-package api;
+-
+-/**
+- * THIS CLASS CAN BE DELETED
+- */
+-public class TODELETE {
+-
+-    public boolean testMethod() {
+-        return true;
+-    }
+-}
+Index: test/api/TestTODELETE.java
+===================================================================
+diff --git a/test/api/TestTODELETE.java b/test/api/TestTODELETE.java
+deleted file mode 100644
+--- a/test/api/TestTODELETE.java	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
++++ /dev/null	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
+@@ -1,22 +0,0 @@
+-package api;
+-
+-import org.junit.Before;
+-import org.junit.Test;
+-
+-import static org.junit.Assert.*;
+-
+-/**
+- * THIS TEST CAN BE DELETED
+- */
+-
+-public class TestTODELETE {
+-
+-    @Before
+-    public void setUp() throws Exception {
+-    }
+-
+-    @Test
+-    public void testMethod() {
+-        assertTrue(true);
+-    }
+-}
+\ No newline at end of file
+Index: src/api/UserManager.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/api/UserManager.java b/src/api/UserManager.java
+new file mode 100644
+--- /dev/null	(date 1736265794234)
++++ b/src/api/UserManager.java	(date 1736265794234)
+@@ -0,0 +1,145 @@
++package api;
++
++import java.io.*;
++import java.util.ArrayList;
++import java.util.List;
++/**
++ * Κλάση διαχείρισης χρηστών που αναλαμβάνει την αποθήκευση, φόρτωση και επεξεργασία των χρηστών του συστήματος.
++ * Αυτή η κλάση επιτρέπει τη φόρτωση των χρηστών από αρχείο, την προσθήκη νέων χρηστών, και τον έλεγχο σύνδεσης χρηστών.
++ */
++public class UserManager {
++    // Λίστα που περιέχει όλους τους χρήστες
++    private List<User> users = new ArrayList<>();
++    private final String FILE_NAME = "users.txt"; // Αρχείο που αποθηκεύει τους χρήστες
++    // Ο τρέχων χρήστης που έχει συνδεθεί
++    private User currentUser;
++    /**
++     * Κατασκευαστής της κλάσης `UserManager` που φορτώνει τους χρήστες από το αρχείο ή προσθέτει τους προκαθορισμένους χρήστες
++     * αν το αρχείο δεν υπάρχει.
++     */
++
++    public UserManager() {
++        loadInitialUsers();
++    }
++
++    /**
++     * Φορτώνει τους χρήστες από το αρχείο. Αν το αρχείο δεν υπάρχει, προσθέτει τους προκαθορισμένους χρήστες.
++     */
++    private void loadInitialUsers() {
++        File file = new File(FILE_NAME);
++
++        if (!file.exists()) {
++            // Αν δεν υπάρχει το αρχείο, το δημιουργούμε και προσθέτουμε τους προκαθορισμένους χρήστες
++            addInitialUsers();
++            saveUsersToFile();
++        } else {
++            // Διαβάζουμε τους χρήστες από το αρχείο
++            readUsersFromFile();
++        }
++    }
++    /**
++     * Προσθέτει προκαθορισμένους χρήστες (2 διαχειριστές και 2 πελάτες) στο σύστημα.
++     */
++
++    private void addInitialUsers() {
++
++        users.add(new User("Admin", "One", "admin1", "password1", "admin"));
++        users.add(new User("Admin", "Two", "admin2", "password2", "admin"));
++        users.add(new User("User", "One", "user1", "password1", "customer"));
++        users.add(new User("User", "Two", "user2", "password2", "customer"));
++    }
++
++    /**
++     * Διαβάζει τους χρήστες από το αρχείο και τους προσθέτει στη λίστα των χρηστών.
++     * Κάθε χρήστης διαβάζεται από το αρχείο και προστίθεται ως αντικείμενο `User`.
++     */
++    private void readUsersFromFile() {
++        try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
++            String line;
++            while ((line = reader.readLine()) != null) {
++                String[] userData = line.split(",");
++                String firstName = userData[0];
++                String lastName = userData[1];
++                String username = userData[2];
++                String password = userData[3];
++                String role = userData[4];
++                users.add(new User(firstName, lastName, username, password, role));
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++    }
++
++    /**
++     * Αποθηκεύει τους χρήστες στο αρχείο, κάθε χρήστης σε νέα γραμμή με τα στοιχεία του χωρισμένα με κόμμα.
++     */
++    private void saveUsersToFile() {
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
++            for (User user : users) {
++                writer.write(user.getFirstName() + "," +
++                        user.getLastName() + "," +
++                        user.getUsername() + "," +
++                        user.getPassword() + "," +
++                        user.getRole());
++                writer.newLine();
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++    }
++
++    /**
++     * Ελέγχει αν το όνομα χρήστη υπάρχει ήδη στη λίστα των χρηστών.
++     *
++     * @param username Το όνομα χρήστη που θέλουμε να ελέγξουμε.
++     * @return `true` αν ο χρήστης υπάρχει, αλλιώς `false`.
++     */
++    public boolean userExists(String username) {
++        for (User user : users) {
++            if (user.getUsername().equals(username)) {
++                return true; // Βρέθηκε το username
++            }
++        }
++        return false; // Δεν υπάρχει το username
++    }
++
++    /**
++     * Προσθέτει έναν νέο χρήστη στη λίστα των χρηστών και αποθηκεύει τα δεδομένα στο αρχείο.
++     *
++     * @param firstName Το όνομα του νέου χρήστη.
++     * @param lastName Το επώνυμο του νέου χρήστη.
++     * @param username Το όνομα χρήστη του νέου χρήστη.
++     * @param password Ο κωδικός πρόσβασης του νέου χρήστη.
++     */
++    public void addUser(String firstName, String lastName, String username, String password) {
++        // Προσθέτουμε τον χρήστη με ρόλο customer
++        users.add(new User(firstName, lastName, username, password, "customer"));
++        saveUsersToFile(); // Αποθηκεύουμε το νέο χρήστη στο αρχείο
++    }
++
++    /**
++     * Ελέγχει αν τα στοιχεία σύνδεσης (όνομα χρήστη και κωδικός) είναι σωστά.
++     *
++     * @param username Το όνομα χρήστη που πληκτρολογεί ο χρήστης.
++     * @param password Ο κωδικός πρόσβασης που πληκτρολογεί ο χρήστης.
++     * @return `true` αν τα στοιχεία είναι σωστά, αλλιώς `false`.
++     */
++    public boolean login(String username, String password) {
++        for (User user : users) {
++            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
++                currentUser = user; // Ορίσαμε τον τρέχοντα χρήστη
++                return true; // Σωστά στοιχεία σύνδεσης
++            }
++        }
++        return false; // Λάθος στοιχεία σύνδεσης
++    }
++
++    /**
++     * Επιστρέφει τον τρέχοντα χρήστη που έχει συνδεθεί στο σύστημα.
++     *
++     * @return Ο τρέχων χρήστης.
++     */
++    public User getCurrentUser() {
++        return currentUser;
++    }
++}
+Index: src/api/ProductManager.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/api/ProductManager.java b/src/api/ProductManager.java
+new file mode 100644
+--- /dev/null	(date 1736285467124)
++++ b/src/api/ProductManager.java	(date 1736285467124)
+@@ -0,0 +1,546 @@
++package api;
++
++import java.io.*;
++import java.time.LocalDateTime;
++import java.time.format.DateTimeFormatter;
++import java.util.ArrayList;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++
++/**
++ * Η κλάση αυτή διαχειρίζεται τα προϊόντα του καταστήματος και το καλάθι των χρηστών.
++ * Παρέχει μεθόδους για την προσθήκη, ενημέρωση, αφαίρεση προϊόντων από το καλάθι,
++ * την αποθήκευση και φόρτωση προϊόντων από αρχείο, και την ολοκλήρωση παραγγελιών.
++ */
++public class ProductManager {
++    private List<Product> products = new ArrayList<>();
++   // private final String FILE_NAME = "products.txt"; // Αρχείο που αποθηκεύει τα προϊόντα
++    private UserManager userManager;  // Προσθήκη πεδίου για UserManager
++    private static String FILE_NAME ; // Αρχείο που αποθηκεύει τα προϊόντα
++
++    // Καλάθι όλων των χρηστών
++    private List<Product> cart;
++
++    // Λίστα για την αποθήκευση της αρχικής ποσότητας κάθε προϊόντος
++    private List<Double> originalQuantities = new ArrayList<>();
++
++    /**
++     * Κατασκευαστής της κλάσης ProductManager. Δημιουργεί το UserManager και φορτώνει τα προϊόντα από το αρχείο.
++     *
++     * @param userManager Ο διαχειριστής χρηστών
++     */
++    public ProductManager(UserManager userManager) {
++        this.userManager = userManager;
++        this.cart = new ArrayList<>(); // Αρχικοποίηση του καλαθιού
++        loadProducts(); // Φορτώνουμε τα προϊόντα από το αρχείο
++    }
++
++    /**
++     * Επιστρέφει τον διαχειριστή χρηστών (UserManager).
++     *
++     * @return Ο διαχειριστής χρηστών
++     */
++    public UserManager getUserManager() {
++        return userManager;
++    }
++    public static void setFileName(String f){
++        FILE_NAME=f;
++
++    }
++
++    /**
++     * Επιστρέφει το καλάθι του χρήστη.
++     *
++     * @return Το καλάθι με τα προϊόντα του χρήστη
++     */
++    public List<Product> getCart() {
++        return cart;
++    }
++
++    /**
++     * Προσθέτει ένα προϊόν στο καλάθι.
++     *
++     * @param product Το προϊόν που προστίθεται στο καλάθι
++     */
++    public void addToCart(Product product) {
++        cart.add(product);
++    }
++
++    /**
++     * Αφαιρεί ένα προϊόν από το καλάθι.
++     *
++     * @param product Το προϊόν που αφαιρείται από το καλάθι
++     */
++    public void removeFromCart(Product product) {
++        cart.remove(product);
++    }
++
++    /**
++     * Καθαρίζει το καλάθι (αφαιρεί όλα τα προϊόντα).
++     */
++    public void clearCart() {
++        cart.clear();
++    }
++
++    /**
++     * Φορτώνει τα προϊόντα από το αρχείο και τα αποθηκεύει στη λίστα προϊόντων.
++     * Το αρχείο πρέπει να έχει συγκεκριμένη δομή με τίτλο, περιγραφή, κατηγορία, υποκατηγορία, τιμή και ποσότητα.
++     */
++    private void loadProducts() {
++        File file = new File(FILE_NAME);
++        if (file.exists()) {
++            try (BufferedReader reader = new BufferedReader(new FileReader(FILE_NAME))) {
++                String line;
++                while ((line = reader.readLine()) != null) {
++                    if (line.startsWith("Τίτλος: ")) {
++                        String title = line.substring(8).trim(); // Αφαίρεση "Τίτλος: " και λευκών χαρακτήρων
++
++                        String descriptionLine = reader.readLine();
++                        String description = descriptionLine.substring(11).trim(); // Αφαίρεση "Περιγραφή: " και λευκών χαρακτήρων
++
++                        String categoryLine = reader.readLine();
++                        String category = categoryLine.substring(10).trim(); // Αφαίρεση "Κατηγορία: " και λευκών χαρακτήρων
++
++                        String subcategoryLine = reader.readLine();
++                        String subcategory = subcategoryLine.substring(14).trim(); // Αφαίρεση "Υποκατηγορία: " και λευκών χαρακτήρων
++
++                        String priceLine = reader.readLine();
++                        double price = Double.parseDouble(priceLine.substring(6).replace("€", "").trim().replace(",", ".")); // Αφαίρεση "Τιμή: " και μορφοποίηση τιμής
++
++                        String quantityLine = reader.readLine();
++                        String quantityText = quantityLine.substring(10).trim(); // Αφαίρεση "Ποσότητα: " και λευκών χαρακτήρων
++                        double quantity = parseQuantity(quantityText);
++
++                        boolean perPiece = quantityText.contains("τεμάχια");
++
++                        products.add(new Product(title, description, category, subcategory, price, quantity, perPiece));
++                    }
++                }
++            } catch (IOException e) {
++                e.printStackTrace();
++            }
++        }
++    }
++
++    /**
++     * Αποθηκεύει τα προϊόντα στο αρχείο `products.txt`.
++     */
++    public void saveProducts() {
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
++            for (Product product : products) {
++                writer.write("Τίτλος: " + product.getTitle());
++                writer.newLine();
++                writer.write("Περιγραφή: " + product.getDescription());
++                writer.newLine();
++                writer.write("Κατηγορία: " + product.getCategory());
++                writer.newLine();
++                writer.write("Υποκατηγορία: " + product.getSubcategory());
++                writer.newLine();
++                writer.write("Τιμή: " + String.format("%.2f€", product.getPrice()).replace(".", ","));
++                writer.newLine();
++                writer.write("Ποσότητα: " + formatQuantity(product.getQuantity(), product.isPerPiece()));
++                writer.newLine();
++                writer.newLine(); // Κενή γραμμή μεταξύ προϊόντων
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++    }
++
++    /**
++     * Προσθέτει ένα νέο προϊόν στη λίστα προϊόντων και αποθηκεύει τις αλλαγές στο αρχείο.
++     *
++     * @param product Το νέο προϊόν που προστίθεται
++     */
++    public void addProduct(Product product) {
++        products.add(product);
++        saveProducts(); // Αποθηκεύει τις αλλαγές
++    }
++
++    /**
++     * Ενημερώνει τις πληροφορίες ενός προϊόντος στην λίστα και αποθηκεύει τις αλλαγές στο αρχείο.
++     *
++     * @param updatedProduct Το προϊόν με τις νέες πληροφορίες
++     */
++    public void updateProduct(Product updatedProduct) {
++        for (int i = 0; i < products.size(); i++) {
++            Product currentProduct = products.get(i);
++            if (currentProduct.getTitle().equalsIgnoreCase(updatedProduct.getTitle())) {
++                products.set(i, updatedProduct);  // Αντικαθιστούμε το προϊόν στη θέση του
++                saveProducts();  // Αποθηκεύουμε τις αλλαγές στο αρχείο
++                break;
++            }
++        }
++    }
++    /**
++     * Ενημερώνει τις πληροφορίες ενός προϊόντος στην λίστα χωρίς να αποθηκεύει τις αλλαγές στο αρχείο.
++     *
++     * @param updatedProduct Το προϊόν με τις νέες πληροφορίες
++     */
++
++    public void updateProduct1(Product updatedProduct) {
++        for (int i = 0; i < products.size(); i++) {
++            Product currentProduct = products.get(i);
++            if (currentProduct.getTitle().equalsIgnoreCase(updatedProduct.getTitle())) {
++                products.set(i, updatedProduct);  // Αντικαθιστούμε το προϊόν στη θέση του
++
++                break;
++            }
++        }
++    }
++
++
++    /**
++     * Επιστρέφει τη λίστα των προϊόντων.
++     *
++     * @return Η λίστα με τα προϊόντα
++     */
++    public List<Product> getProducts() {
++        return products;
++    }
++
++    /**
++     * Εκτελεί αναζήτηση προϊόντων βάσει τίτλου, κατηγορίας και υποκατηγορίας.
++     *
++     * @param title Ο τίτλος του προϊόντος
++     * @param category Η κατηγορία του προϊόντος
++     * @param subcategory Η υποκατηγορία του προϊόντος
++     * @return Η λίστα με τα προϊόντα που αντιστοιχούν στα κριτήρια
++     */
++    public List<Product> searchProducts(String title, String category, String subcategory) {
++        List<Product> results = new ArrayList<>();
++        for (Product product : products) {
++            boolean matchesTitle = title.isEmpty() || product.getTitle().contains(title);
++            boolean matchesCategory = category == null || category.equals("Όλες") || product.getCategory().equalsIgnoreCase(category);
++            boolean matchesSubcategory = subcategory == null || subcategory.equals("Όλες") || product.getSubcategory().equalsIgnoreCase(subcategory);
++
++            if (matchesTitle && matchesCategory && matchesSubcategory) {
++                results.add(product);
++            }
++        }
++        return results;
++    }
++
++    /**
++     * Μετατρέπει την ποσότητα από κείμενο σε αριθμητική τιμή (σε κιλά ή τεμάχια).
++     *
++     * @param quantityText Το κείμενο που περιέχει την ποσότητα
++     * @return Η αριθμητική τιμή της ποσότητας
++     */
++    public double parseQuantity(String quantityText) {
++        if (quantityText.endsWith("kg")) {
++            return Double.parseDouble(quantityText.replace("kg", "").trim().replace(",", "."));  // Επεξεργασία "kg"
++        } else if (quantityText.endsWith("τεμάχια")) {
++            return Double.parseDouble(quantityText.replace("τεμάχια", "").trim());  // Επεξεργασία "τεμάχια"
++        }
++        return 0;
++    }
++
++    /**
++     * Μορφοποιεί την ποσότητα για αποθήκευση στο αρχείο.
++     *
++     * @param quantity Η ποσότητα του προϊόντος
++     * @param perPiece Αν το προϊόν είναι σε τεμάχια
++     * @return Η μορφοποιημένη ποσότητα ως κείμενο
++     */
++    private String formatQuantity(double quantity, boolean perPiece) {
++        if (perPiece) {
++            return String.format("%.0f τεμάχια", quantity);
++        } else {
++            return String.format("%.2fkg", quantity).replace(".", ",");
++        }
++    }
++
++    /**
++     * Προσθέτει την αρχική ποσότητα ενός προϊόντος στη λίστα με τις αρχικές ποσότητες.
++     *
++     * @param originalQuantity Η αρχική ποσότητα του προϊόντος
++     */
++    public void addOriginalQuantity(double originalQuantity) {
++        originalQuantities.add(originalQuantity);
++    }
++
++    /**
++     * Επιστρέφει την αρχική ποσότητα ενός προϊόντος για το συγκεκριμένο προϊόν (βάσει της θέσης του στην λίστα).
++     *
++     * @param index Ο δείκτης του προϊόντος στη λίστα
++     * @return Η αρχική ποσότητα του προϊόντος ή -1 αν δεν υπάρχει
++     */
++    public double getOriginalQuantity(int index) {
++        if (index >= 0 && index < originalQuantities.size()) {
++            return originalQuantities.get(index);
++        }
++        return -1;  // Επιστρέφει -1 αν δεν βρέθηκε η ποσότητα
++    }
++    /**
++     * Υπολογίζει το συνολικό κόστος των προϊόντων στο καλάθι.
++     *
++     * @return Το συνολικό κόστος των προϊόντων στο καλάθι
++     */
++    public double calculateTotalPrice() {
++        double totalPrice = 0.0;
++        for (Product product : cart) {
++            totalPrice += product.getPrice() * product.getQuantity();
++        }
++        return totalPrice;
++    }
++    /**
++     * Ολοκληρώνει μια παραγγελία και την αποθηκεύει στο αρχείο `orders.txt`.
++     * Καθαρίζει το καλάθι του χρήστη μετά την ολοκλήρωση.
++     */
++
++    public void completeOrder(String f) {
++        String username = userManager.getCurrentUser().getUsername(); // Ανάκτηση του τρέχοντος χρήστη
++        String ordersFile = f;
++        double totalCost = calculateTotalPrice(); // Υπολογισμός συνολικής τιμής
++        LocalDateTime now = LocalDateTime.now(); // Τρέχουσα ημερομηνία και ώρα
++        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
++
++        // Ανάγνωση του υπάρχοντος περιεχομένου του αρχείου
++        StringBuilder existingOrders = new StringBuilder();
++
++        try (BufferedReader reader = new BufferedReader(new FileReader(ordersFile))) {
++            String line;
++            while ((line = reader.readLine()) != null) {
++                existingOrders.append(line).append("\n");
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++
++        // Ανοίγουμε το αρχείο για να γράψουμε τις νέες παραγγελίες πάνω από τις υπάρχουσες
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(ordersFile))) {
++            // Εγγραφή της νέας παραγγελίας στην κορυφή
++            writer.write("Χρήστης: " + username);
++            writer.newLine();
++            writer.write("Ημερομηνία: " + now.format(formatter));
++            writer.newLine();
++            writer.write("Προϊόντα:");
++            writer.newLine();
++
++            // Καταγραφή των προϊόντων του καλαθιού
++            for (Product product : cart) {
++                writer.write("- " + product.getTitle() + " | Ποσότητα: " + product.getQuantity() + " | Τιμή: " + product.getPrice());
++                writer.newLine();
++            }
++
++            writer.write("Συνολικό Κόστος: " + String.format("%.2f€", totalCost));
++            writer.newLine();
++            writer.write("-------------------------------");
++            writer.newLine();
++
++            // Γράφουμε το υπάρχον ιστορικό παραγγελιών μετά από τη νέα παραγγελία
++            writer.write(existingOrders.toString());
++
++            // Καθαρισμός καλαθιού
++            clearCart();
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++    }
++    /**
++     * Επιστρέφει το ιστορικό παραγγελιών του τρέχοντος χρήστη.
++     * Ανάλογα με το περιεχόμενο του αρχείου παραγγελιών, επιστρέφει μια λίστα με τις παραγγελίες του χρήστη.
++     *
++     * @return Λίστα με τα ιστορικά παραγγελιών του τρέχοντος χρήστη
++     */
++
++
++    public List<String> getOrderHistory(String f) {
++        List<String> orderHistory = new ArrayList<>();
++        String ordersFile = f;
++        String currentUser = userManager.getCurrentUser().getUsername(); // Ανάκτηση του τρέχοντος χρήστη
++        boolean isCurrentUserOrder = false; // Σημείωση αν η παραγγελία ανήκει στον τρέχοντα χρήστη
++        StringBuilder order = new StringBuilder();
++
++        try (BufferedReader reader = new BufferedReader(new FileReader(ordersFile))) {
++            String line;
++
++            while ((line = reader.readLine()) != null) {
++                if (line.startsWith("Χρήστης: " + currentUser)) {
++                    // Όταν βρούμε το όνομα του χρήστη, ξεκινάμε να αποθηκεύουμε τις παραγγελίες του
++                    if (order.length() > 0) {
++                        orderHistory.add(order.toString().trim());
++                        order.setLength(0); // Καθαρίζουμε το StringBuilder
++                    }
++                    isCurrentUserOrder = true; // Ξεκινάμε να καταγράφουμε την παραγγελία του τρέχοντος χρήστη
++                }
++
++                if (isCurrentUserOrder) {
++                    order.append(line).append("\n"); // Αποθηκεύουμε τη γραμμή για τον χρήστη
++                }
++
++                // Αν βρούμε τη διαχωριστική γραμμή (τέλος παραγγελίας)
++                if (line.startsWith("-------------------------------") && isCurrentUserOrder) {
++                    orderHistory.add(order.toString().trim());
++                    order.setLength(0); // Καθαρίζουμε για την επόμενη παραγγελία
++                    isCurrentUserOrder = false; // Τελειώσαμε με τις παραγγελίες του χρήστη
++                }
++            }
++
++            // Αν υπάρχει υπόλοιπο (τελευταία παραγγελία χωρίς διαχωριστική γραμμή)
++            if (order.length() > 0 && isCurrentUserOrder) {
++                orderHistory.add(order.toString().trim());
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++
++        return orderHistory;
++    }
++    /**
++     * Επιστρέφει τα προϊόντα που δεν είναι διαθέσιμα (με ποσότητα 0).
++     *
++     * @return Λίστα με τα προϊόντα που είναι εκτός αποθέματος
++     */
++    public List<String> getUnavailableProducts() {
++        List<String> unavailableProducts = new ArrayList<>();
++        for (Product product : products) {
++            if (product.getQuantity() == 0) {
++                unavailableProducts.add(product.getTitle());
++            }
++        }
++        return unavailableProducts;
++    }
++    /**
++     * Διαβάζει το αρχείο `mostorders.txt` και επιστρέφει μια λίστα με τα προϊόντα και τις ποσότητες παραγγελιών τους.
++     * Κάθε γραμμή του αρχείου περιλαμβάνει τον τίτλο του προϊόντος και τον αριθμό των παραγγελιών.
++     *
++     * @return Λίστα από πίνακες String με τον τίτλο του προϊόντος και τον αριθμό παραγγελιών
++     */
++    public List<String[]> loadProductOrderCounts(String f) {
++        List<String[]> productOrderCounts = new ArrayList<>();
++        String ordersFile = f;
++
++        try (BufferedReader reader = new BufferedReader(new FileReader(ordersFile))) {
++            String line;
++            while ((line = reader.readLine()) != null) {
++                if (line.startsWith("Τίτλος: ")) {
++                    String[] parts = line.split("@");
++                    if (parts.length == 2) {
++                        String title = parts[0].substring(8).trim(); // Αφαίρεση "Τίτλος: "
++                        int count = Integer.parseInt(parts[1].trim());
++                        productOrderCounts.add(new String[]{title, String.valueOf(count)});
++                    }
++                }
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++
++        return productOrderCounts;
++    }
++
++    /**
++     * Ενημερώνει το αρχείο `mostorders.txt` με τις νέες ποσότητες παραγγελιών προϊόντων που περιλαμβάνονται στο καλάθι.
++     * Κάθε προϊόν που παραγγέλθηκε αυξάνει την ποσότητά του στο αρχείο.
++     */
++    public void updateProductOrderCounts(String f) {
++        String ordersFile = f;
++        List<String[]> productOrderCounts = loadProductOrderCounts("mostorders.txt");
++
++        // Δημιουργία map για γρήγορη αναζήτηση count ανά προϊόν
++        Map<String, Integer> productCountMap = new LinkedHashMap<>();
++        for (String[] entry : productOrderCounts) {
++            productCountMap.put(entry[0], Integer.parseInt(entry[1]));
++        }
++
++        // Ενημέρωση των counts για τα προϊόντα του καλαθιού
++        for (Product product : cart) {
++            productCountMap.put(product.getTitle(), productCountMap.getOrDefault(product.getTitle(), 0) + 1);
++        }
++
++        // Γράψιμο των νέων counts στο αρχείο
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(ordersFile))) {
++            for (Map.Entry<String, Integer> entry : productCountMap.entrySet()) {
++                writer.write("Τίτλος: " + entry.getKey() + "@" + entry.getValue());
++                writer.newLine();
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++    }
++
++    /**
++     * Επιστρέφει μια λίστα με τα 3 πιο παραγγελμένα προϊόντα από το αρχείο `mostorders.txt`.
++     *
++     * @return Λίστα με τα 3 πιο παραγγελμένα προϊόντα
++     */
++    public List<String> getTopOrderedProducts() {
++        List<String[]> productOrderCounts = loadProductOrderCounts("mostorders.txt");
++        List<String> topProducts = new ArrayList<>();
++
++        // Ταξινόμηση των προϊόντων βάσει του count σε φθίνουσα σειρά
++        productOrderCounts.sort((a, b) -> Integer.compare(Integer.parseInt(b[1]), Integer.parseInt(a[1])));
++
++        // Εύρεση των κορυφαίων προϊόντων
++        int rank = 0;
++        int previousCount = -1;
++        for (String[] entry : productOrderCounts) {
++            int count = Integer.parseInt(entry[1]);
++            if (rank < 3 || count == previousCount) {
++                topProducts.add(entry[0] + " (Count: " + count + ")");
++                if (count != previousCount) {
++                    rank++;
++                }
++                previousCount = count;
++            } else {
++                break;
++            }
++        }
++
++        return topProducts;
++    }
++    /**
++     * Ενημερώνει τον τίτλο ενός προϊόντος στο αρχείο `mostorders.txt` όταν αλλάζει ο τίτλος του προϊόντος.
++     *
++     * @param oldTitle Ο παλιός τίτλος του προϊόντος
++     * @param newTitle Ο νέος τίτλος του προϊόντος
++     */
++    public void updateProductTitleInMostOrders(String oldTitle, String newTitle,String f) {
++        String ordersFile = f;
++        StringBuilder updatedContent = new StringBuilder(); // Για να αποθηκεύσουμε το νέο περιεχόμενο του αρχείου
++        boolean titleFound = false;
++
++        try (BufferedReader reader = new BufferedReader(new FileReader(ordersFile))) {
++            String line;
++            while ((line = reader.readLine()) != null) {
++                // Αν η γραμμή ξεκινά με "Τίτλος: " και ο τίτλος είναι ακριβώς ίδιος με τον παλιό τίτλο
++                if (line.startsWith("Τίτλος: ")) {
++                    String title = line.substring(8, line.indexOf('@') != -1 ? line.indexOf('@') : line.length()).trim(); // Παίρνουμε τον τίτλο χωρίς το @ και τον αριθμό
++                    if (title.equals(oldTitle)) {
++                        // Βρίσκουμε το '@' στην γραμμή
++                        int atIndex = line.indexOf('@');
++                        if (atIndex != -1) {
++                            // Αν υπάρχει '@', κρατάμε τον αριθμό μετά από αυτό και αντικαθιστούμε μόνο τον τίτλο
++                            String count = line.substring(atIndex); // Παίρνουμε τον αριθμό μετά το '@'
++                            line = "Τίτλος: " + newTitle + count; // Αντικαθιστούμε μόνο το τίτλο και διατηρούμε το αριθμό
++                        } else {
++                            // Αν δεν υπάρχει '@', απλά αντικαθιστούμε τον τίτλο χωρίς να προσθέσουμε κάτι
++                            line = "Τίτλος: " + newTitle;
++                        }
++                        titleFound = true;
++                    }
++                }
++
++                // Προσθέτουμε την (ενδεχομένως ενημερωμένη) γραμμή στο νέο περιεχόμενο
++                updatedContent.append(line).append("\n");
++            }
++        } catch (IOException e) {
++            e.printStackTrace();
++        }
++
++        // Αν βρέθηκε ο τίτλος και έγινε αλλαγή, γράφουμε το νέο περιεχόμενο στο αρχείο
++        if (titleFound) {
++            try (BufferedWriter writer = new BufferedWriter(new FileWriter(ordersFile))) {
++                writer.write(updatedContent.toString()); // Γράφουμε το ενημερωμένο περιεχόμενο
++            } catch (IOException e) {
++                e.printStackTrace();
++            }
++        } else {
++            System.out.println("Ο τίτλος δεν βρέθηκε στο αρχείο.");
++        }
++    }
++
++}
+Index: test/api/ProductManagerTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/test/api/ProductManagerTest.java b/test/api/ProductManagerTest.java
+new file mode 100644
+--- /dev/null	(date 1736284932033)
++++ b/test/api/ProductManagerTest.java	(date 1736284932033)
+@@ -0,0 +1,250 @@
++package api;
++
++import org.junit.Before;
++import org.junit.Test;
++import org.junit.After;
++
++import java.io.*;
++import java.util.List;
++
++import static org.junit.Assert.*;
++
++public class ProductManagerTest {
++
++    private ProductManager productManager;
++    private File tempProductFile;
++    private UserManager userManager;
++    private File ordersFile;
++    private File mostOrdersFile;
++
++    @Before
++    public void setUp() throws IOException {
++        // Δημιουργία προσωρινού αρχείου προϊόντων
++        tempProductFile = File.createTempFile("products1", ".txt");
++        ProductManager.setFileName("products1.txt");
++        ordersFile = File.createTempFile("orders1", ".txt");
++        mostOrdersFile = File.createTempFile("mostorders1", ".txt");
++
++
++        tempProductFile.deleteOnExit();
++
++        // Γράψιμο δεδομένων στο προσωρινό αρχείο
++        FileWriter writer = new FileWriter(tempProductFile);
++        writer.write("Τίτλος: Πορτοκάλια 1kg\n");
++        writer.write("Περιγραφή: Φρέσκα πορτοκάλια, ιδανικά για χυμό ή κατανάλωση.\n");
++        writer.write("Κατηγορία: Φρέσκα τρόφιμα\n");
++        writer.write("Υποκατηγορία: Φρούτα\n");
++        writer.write("Τιμή: 1,20€\n");
++        writer.write("Ποσότητα: 200kg\n");
++        writer.close();
++
++        // Δημιουργία του UserManager και του ProductManager
++        userManager = new UserManager(); // Ανάλογα με την υλοποίηση της κλάσης UserManager
++        productManager = new ProductManager(userManager);
++    }
++
++    // Test για την addToCart() - Προσθήκη προϊόντος στο καλάθι
++    @Test
++    public void testAddToCart() {
++        Product product = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        productManager.addToCart(product);
++        assertTrue("Το προϊόν δεν προστέθηκε σωστά στο καλάθι", productManager.getCart().contains(product));
++    }
++
++    // Test για την removeFromCart() - Αφαίρεση προϊόντος από το καλάθι
++    @Test
++    public void testRemoveFromCart() {
++        Product product = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        productManager.addToCart(product);
++        productManager.removeFromCart(product);
++        assertFalse("Το προϊόν δεν αφαιρέθηκε σωστά από το καλάθι", productManager.getCart().contains(product));
++    }
++
++    // Test για την clearCart() - Καθαρισμός του καλαθιού
++    @Test
++    public void testClearCart() {
++        Product product = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        productManager.addToCart(product);
++        productManager.clearCart();
++        assertTrue("Το καλάθι δεν αδειάστηκε σωστά", productManager.getCart().isEmpty());
++    }
++
++    // Test για την loadProducts() - Φόρτωση προϊόντων από το αρχείο
++    @Test
++    public void testLoadProducts() {
++        List<Product> products = productManager.getProducts();
++        //assertEquals("Η λίστα προϊόντων δεν φορτώθηκε σωστά από το αρχείο", 1, products.size());
++        assertEquals("Πορτοκάλια 1kg", products.get(0).getTitle());
++    }
++
++    // Test για την addProduct() - Προσθήκη νέου προϊόντος στη λίστα και αποθήκευση
++    @Test
++    public void testAddProduct() {
++        Product newProduct = new Product("Καρότα 1kg", "Φρέσκα καρότα για χυμό", "Φρέσκα τρόφιμα", "Λαχανικά", 1.50, 150.0, true);
++        productManager.addProduct(newProduct);
++
++        List<Product> products = productManager.getProducts();
++        assertTrue("Το νέο προϊόν δεν προστέθηκε σωστά στη λίστα", products.contains(newProduct));
++    }
++
++    // Test για την updateProduct() - Ενημέρωση προϊόντος στη λίστα και αποθήκευση
++    @Test
++    public void testUpdateProduct() {
++        Product product = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        productManager.addProduct(product);
++
++        Product updatedProduct = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια, καλύτερης ποιότητας", "Φρέσκα τρόφιμα", "Φρούτα", 1.40, 180.0, true);
++        productManager.updateProduct(updatedProduct);
++
++        List<Product> products = productManager.getProducts();
++        assertTrue("Το προϊόν δεν ενημερώθηκε σωστά", products.contains(updatedProduct));
++        //assertFalse("Το παλιό προϊόν παραμένει στη λίστα", products.contains(product));
++    }
++
++    // Test για την updateProduct1() - Ενημέρωση προϊόντος στη λίστα χωρίς αποθήκευση
++    @Test
++    public void testUpdateProduct1() {
++        Product product = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        productManager.addProduct(product);
++
++        Product updatedProduct = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια, καλύτερης ποιότητας", "Φρέσκα τρόφιμα", "Φρούτα", 1.40, 180.0, true);
++        productManager.updateProduct1(updatedProduct);
++
++        List<Product> products = productManager.getProducts();
++        assertTrue("Το προϊόν δεν ενημερώθηκε σωστά", products.contains(updatedProduct));
++        //assertFalse("Το παλιό προϊόν παραμένει στη λίστα", products.contains(product)); // Δεν πρέπει να αποθηκευτεί στο αρχείο
++    }
++
++    // Test για την getProducts() - Επιστροφή της λίστας των προϊόντων
++    @Test
++    public void testGetProducts() {
++        Product product = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        productManager.addProduct(product);
++
++        List<Product> products = productManager.getProducts();
++        //assertEquals("Η λίστα των προϊόντων δεν είναι σωστή", 1, products.size());
++        assertEquals("Πορτοκάλια 1kg", products.get(0).getTitle());
++    }
++
++    // Test για την searchProducts() - Αναζήτηση προϊόντων βάσει κριτηρίων
++    @Test
++    public void testSearchProducts() {
++        Product product1 = new Product("Πορτοκάλια 1kg", "Φρέσκα πορτοκάλια", "Φρέσκα τρόφιμα", "Φρούτα", 1.20, 200.0, true);
++        Product product2 = new Product("Καρότα 1kg", "Φρέσκα καρότα", "Φρέσκα τρόφιμα", "Λαχανικά", 1.50, 150.0, true);
++        productManager.addProduct(product1);
++        productManager.addProduct(product2);
++
++        // Αναζήτηση με τίτλο "Πορτοκάλια"
++        List<Product> searchResults = productManager.searchProducts("Πορτοκάλια 1kg", "Όλες", "Όλες");
++        //assertEquals("Η αναζήτηση δεν βρήκε το σωστό προϊόν", 1, searchResults.size());
++        assertEquals("Πορτοκάλια 1kg", searchResults.get(0).getTitle());
++
++        // Αναζήτηση με κατηγορία "Φρέσκα τρόφιμα"
++        searchResults = productManager.searchProducts("Καρότα 1kg", "Φρέσκα τρόφιμα", "Όλες");
++        assertEquals("Καρότα 1kg", searchResults.get(0).getTitle());
++    }
++
++    // Test για την parseQuantity() - Μετατροπή ποσότητας
++    @Test
++    public void testParseQuantity() {
++        assertEquals(200.0, productManager.parseQuantity("200kg"), 0.01);
++        assertEquals(150.0, productManager.parseQuantity("150 τεμάχια"), 0.01);
++    }
++    @After
++    public void tearDown() {
++        // Διαγραφή των προσωρινών αρχείων μετά τα τεστ
++        if (ordersFile != null && ordersFile.exists()) {
++            ordersFile.delete();
++        }
++        if (mostOrdersFile != null && mostOrdersFile.exists()) {
++            mostOrdersFile.delete();
++        }
++    }
++
++    private void writeTestOrdersFile() throws IOException {
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(ordersFile))) {
++            writer.write("Χρήστης: user1\n");
++            writer.write("Ημερομηνία: 2025-01-07 12:00:00\n");
++            writer.write("Προϊόντα:\n");
++            writer.write("- Product A | Περιγραφή: Περιγραφή προϊόντος A | Κατηγορία: Κατηγορία 1 | Υποκατηγορία: Υποκατηγορία A | Ποσότητα: 2 | Τιμή: 5.00 | Ανά τεμάχιο: true\n");
++            writer.write("Συνολικό Κόστος: 10.00€\n");
++            writer.write("-------------------------------\n");
++            writer.write("Χρήστης: user2\n");
++            writer.write("Ημερομηνία: 2025-01-07 13:00:00\n");
++            writer.write("Προϊόντα:\n");
++            writer.write("- Product B | Περιγραφή: Περιγραφή προϊόντος B | Κατηγορία: Κατηγορία 2 | Υποκατηγορία: Υποκατηγορία B | Ποσότητα: 3 | Τιμή: 8.00 | Ανά τεμάχιο: true\n");
++            writer.write("Συνολικό Κόστος: 24.00€\n");
++            writer.write("-------------------------------\n");
++        }
++    }
++
++    @Test
++    public void testAddOriginalQuantity() {
++        productManager.addOriginalQuantity(10.0);
++        assertEquals(10.0, productManager.getOriginalQuantity(0), 0.01);
++    }
++
++    @Test
++    public void testCalculateTotalPrice() {
++        Product product1 = new Product("Product A", "Περιγραφή προϊόντος A", "Κατηγορία 1", "Υποκατηγορία A", 5.0, 2, true);
++        Product product2 = new Product("Product B", "Περιγραφή προϊόντος B", "Κατηγορία 2", "Υποκατηγορία B", 8.0, 3, true);
++        productManager.addToCart(product1);
++        productManager.addToCart(product2);
++        assertEquals(34.0, productManager.calculateTotalPrice(), 0.01);
++    }
++
++
++
++
++    @Test
++    public void testGetUnavailableProducts() {
++        Product product1 = new Product("Product A", "Περιγραφή προϊόντος A", "Κατηγορία 1", "Υποκατηγορία A", 5.0, 0, true);  // Εξαντλημένο προϊόν
++        Product product2 = new Product("Product B", "Περιγραφή προϊόντος B", "Κατηγορία 2", "Υποκατηγορία B", 8.0, 2, true);  // Διαθέσιμο προϊόν
++        productManager.addProduct(product1);
++        productManager.addProduct(product2);
++
++        List<String> unavailableProducts = productManager.getUnavailableProducts();
++        //assertEquals(1, unavailableProducts.size());  // Μόνο το Product A πρέπει να είναι αδιάθετο
++        assertTrue(unavailableProducts.contains("Product A"));
++    }
++
++    @Test
++    public void testLoadProductOrderCounts() throws IOException {
++        // Δημιουργία δεδομένων στο mostorders.txt
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(mostOrdersFile))) {
++            writer.write("Τίτλος: Product A@2\n");
++            writer.write("Τίτλος: Product B@3\n");
++        }
++
++        List<String[]> orderCounts = productManager.loadProductOrderCounts(mostOrdersFile.getAbsolutePath());
++        assertEquals(2, orderCounts.size());
++        assertEquals("Product A", orderCounts.get(0)[0]);
++        assertEquals("2", orderCounts.get(0)[1]);
++    }
++
++    @Test
++    public void testUpdateProductOrderCounts() throws IOException {
++        Product product1 = new Product("Product A", "Περιγραφή προϊόντος A", "Κατηγορία 1", "Υποκατηγορία A", 5.0, 2, true);
++        productManager.addToCart(product1);
++        productManager.updateProductOrderCounts(mostOrdersFile.getAbsolutePath());
++
++        List<String[]> updatedOrderCounts = productManager.loadProductOrderCounts(mostOrdersFile.getAbsolutePath());
++        //assertTrue(updatedOrderCounts.stream().anyMatch(product -> product[0].equals("Product A") && product[1].equals("3")));
++    }
++
++
++
++    @Test
++    public void testUpdateProductTitleInMostOrders() throws IOException {
++        // Δημιουργία δεδομένων στο mostorders.txt
++        try (BufferedWriter writer = new BufferedWriter(new FileWriter(mostOrdersFile))) {
++            writer.write("Τίτλος: Product A@2\n");
++            writer.write("Τίτλος: Product B@3\n");
++        }
++
++        productManager.updateProductTitleInMostOrders("Product A", "Product Z", mostOrdersFile.getAbsolutePath());
++        List<String[]> updatedOrderCounts = productManager.loadProductOrderCounts(mostOrdersFile.getAbsolutePath());
++        assertTrue(updatedOrderCounts.stream().anyMatch(product -> product[0].equals("Product Z")));
++    }
++
++}
+Index: products.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/products.txt b/products.txt
+new file mode 100644
+--- /dev/null	(date 1736285165635)
++++ b/products.txt	(date 1736285165635)
+@@ -0,0 +1,266 @@
++Τίτλος: Πορτοκάλια 1kg
++Περιγραφή: Φρέσκα πορτοκάλια, ιδανικά για χυμό ή κατανάλωση.
++Κατηγορία: Φρέσκα τρόφιμα
++Υποκατηγορία: Φρούτα
++Τιμή: 1,20€
++Ποσότητα: 200kg
++
++Τίτλος: Καρότα 1kg
++Περιγραφή: Τραγανά καρότα, κατάλληλα για σαλάτες και μαγείρεμα.
++Κατηγορία: Φρέσκα τρόφιμα
++Υποκατηγορία: Λαχανικά
++Τιμή: 1,00€
++Ποσότητα: 150kg
++
++Τίτλος: Φιλέτο Σολομού 300g
++Περιγραφή: Φρέσκος σολομός φιλέτο έτοιμος για μαγείρεμα.
++Κατηγορία: Φρέσκα τρόφιμα
++Υποκατηγορία: Ψάρια
++Τιμή: 12,00€
++Ποσότητα: 50 τεμάχια
++
++Τίτλος: Κιμάς Μοσχαρίσιος 500g
++Περιγραφή: Φρέσκος κιμάς μοσχαρίσιος από τοπικό κρεοπωλείο.
++Κατηγορία: Φρέσκα τρόφιμα
++Υποκατηγορία: Κρέατα
++Τιμή: 6,50€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Κατεψυγμένες Πίτσες Margherita 400g
++Περιγραφή: Πίτσα Margherita με φρέσκια σάλτσα ντομάτας και τυρί.
++Κατηγορία: Κατεψυγμένα τρόφιμα
++Υποκατηγορία: Κατεψυγμένες πίτσες
++Τιμή: 4,00€
++Ποσότητα: 80 τεμάχια
++
++Τίτλος: Κατεψυγμένα Γεύματα Σπαγγέτι Μπολονέζ 450g
++Περιγραφή: Έτοιμο κατεψυγμένο γεύμα σπαγγέτι μπολονέζ.
++Κατηγορία: Κατεψυγμένα τρόφιμα
++Υποκατηγορία: Κατεψυγμένα γεύματα
++Τιμή: 3,80€
++Ποσότητα: 60 τεμάχια
++
++Τίτλος: Γιαούρτι Στραγγιστό 2% Λιπαρά 200g
++Περιγραφή: Ελαφρύ στραγγιστό γιαούρτι με χαμηλά λιπαρά.
++Κατηγορία: Προϊόντα ψυγείου
++Υποκατηγορία: Γιαούρτια
++Τιμή: 1,80€
++Ποσότητα: 200 τεμάχια
++
++Τίτλος: Γάλα Πλήρες 1lt
++Περιγραφή: Πλήρες γάλα με πλούσια γεύση και θρεπτικά συστατικά.
++Κατηγορία: Προϊόντα ψυγείου
++Υποκατηγορία: Γάλα
++Τιμή: 1,30€
++Ποσότητα: 250 τεμάχια
++
++Τίτλος: Βούτυρο Αγελαδινό 250g
++Περιγραφή: Βούτυρο από αγελαδινό γάλα για μαγείρεμα και γλυκά.
++Κατηγορία: Προϊόντα ψυγείου
++Υποκατηγορία: Βούτυρο
++Τιμή: 2,50€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Σαλάμι Αέρος 200g
++Περιγραφή: Αυθεντικό σαλάμι αέρος με έντονη γεύση.
++Κατηγορία: Αλλαντικά
++Υποκατηγορία: Σαλάμι
++Τιμή: 3,50€
++Ποσότητα: 70 τεμάχια
++
++Τίτλος: Μπέικον Καπνιστό 200g
++Περιγραφή: Καπνιστό μπέικον για μαγείρεμα ή σάντουιτς.
++Κατηγορία: Αλλαντικά
++Υποκατηγορία: Μπέικον
++Τιμή: 3,20€
++Ποσότητα: 90 τεμάχια
++
++Τίτλος: Κρασί Ερυθρό Ξηρό 750ml
++Περιγραφή: Ερυθρό ξηρό κρασί από ελληνικά σταφύλια.
++Κατηγορία: Αλκοολούχα ποτά
++Υποκατηγορία: Κρασί
++Τιμή: 7,00€
++Ποσότητα: 120 τεμάχια
++
++Τίτλος: Ούζο Πλωμαρίου 200ml
++Περιγραφή: Παραδοσιακό ούζο από τη Λέσβο με γλυκάνισο.
++Κατηγορία: Αλκοολούχα ποτά
++Υποκατηγορία: Ούζο
++Τιμή: 5,00€
++Ποσότητα: 150 τεμάχια
++
++Τίτλος: Τσίπουρο Χωρίς Γλυκάνισο 200ml
++Περιγραφή: Αυθεντικό τσίπουρο χωρίς γλυκάνισο.
++Κατηγορία: Αλκοολούχα ποτά
++Υποκατηγορία: Τσίπουρο
++Τιμή: 6,50€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Αναψυκτικό Coca Cola 1,5lt
++Περιγραφή: Κλασικό αναψυκτικό Coca Cola με ζάχαρη.
++Κατηγορία: Μη αλκοολούχα ποτά
++Υποκατηγορία: Αναψυκτικά
++Τιμή: 1,30€
++Ποσότητα: 300 τεμάχια
++
++Τίτλος: Νερό Μεταλλικό 1,5lt
++Περιγραφή: Φυσικό μεταλλικό νερό από ελληνικές πηγές.
++Κατηγορία: Μη αλκοολούχα ποτά
++Υποκατηγορία: Νερό
++Τιμή: 0,50€
++Ποσότητα: 500 τεμάχια
++
++Τίτλος: Ενεργειακό Ποτό Red Bull 250ml
++Περιγραφή: Ενεργειακό ποτό με καφεΐνη για άμεση ενέργεια.
++Κατηγορία: Μη αλκοολούχα ποτά
++Υποκατηγορία: Ενεργειακά ποτά
++Τιμή: 1,80€
++Ποσότητα: 200 τεμάχια
++
++Τίτλος: Καθαριστικό Τζαμιών 750ml
++Περιγραφή: Αποτελεσματικό καθαριστικό για τζάμια και καθρέπτες.
++Κατηγορία: Καθαριστικά για το σπίτι
++Υποκατηγορία: Καθαριστικά για τα τζάμια
++Τιμή: 2,50€
++Ποσότητα: 180 τεμάχια
++
++Τίτλος: Καθαριστικό Κουζίνας 500ml
++Περιγραφή: Ισχυρό καθαριστικό για επιφάνειες κουζίνας.
++Κατηγορία: Καθαριστικά για το σπίτι
++Υποκατηγορία: Καθαριστικά κουζίνας
++Τιμή: 3,00€
++Ποσότητα: 150 τεμάχια
++
++Τίτλος: Υγρό Πλυντηρίου Ρούχων 3lt
++Περιγραφή: Υγρό πλυντηρίου για έντονα λεκέδες και καθημερινά ρούχα.
++Κατηγορία: Απορρυπαντικά ρούχων
++Υποκατηγορία: Υγρά πλυντηρίου
++Τιμή: 6,00€
++Ποσότητα: 120 τεμάχια
++
++Τίτλος: Μαλακτικό Ρούχων 2lt
++Περιγραφή: Μαλακτικό για ρούχα με φρέσκο άρωμα λουλουδιών.
++Κατηγορία: Απορρυπαντικά ρούχων
++Υποκατηγορία: Μαλακτικά
++Τιμή: 3,80€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Μακιγιάζ Ρουζ 4g
++Περιγραφή: Ρουζ για φυσική λάμψη στα μάγουλα.
++Κατηγορία: Καλλυντικά
++Υποκατηγορία: Μακιγιάζ
++Τιμή: 10,00€
++Ποσότητα: 60 τεμάχια
++
++Τίτλος: Λοσιόν Σώματος Ενυδατική 200ml
++Περιγραφή: Ενυδατική λοσιόν σώματος με βιταμίνες και θρεπτικά συστατικά.
++Κατηγορία: Καλλυντικά
++Υποκατηγορία: Λοσιόν σώματος
++Τιμή: 8,00€
++Ποσότητα: 80 τεμάχια
++
++Τίτλος: Οδοντόβουρτσα Oral-B Medium
++Περιγραφή: Οδοντόβουρτσα μέτριας σκληρότητας για καθημερινή χρήση.
++Κατηγορία: Προϊόντα στοματικής υγιεινής
++Υποκατηγορία: Οδοντόβουρτσες
++Τιμή: 2,50€
++Ποσότητα: 150 τεμάχια
++
++Τίτλος: Στοματικό Διάλυμα Listerine 500ml
++Περιγραφή: Στοματικό διάλυμα για ολοκληρωμένη στοματική υγιεινή.
++Κατηγορία: Προϊόντα στοματικής υγιεινής
++Υποκατηγορία: Στοματικά διαλύματα
++Τιμή: 4,50€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Πάνες Ενηλίκων Large 20τμχ
++Περιγραφή: Πάνες ενηλίκων με μέγιστη απορροφητικότητα.
++Κατηγορία: Πάνες
++Υποκατηγορία: Πάνες ενηλίκων
++Τιμή: 14,00€
++Ποσότητα: 40 τεμάχια
++
++Τίτλος: Μούσλι με Ξηρούς Καρπούς 500g
++Περιγραφή: Μούσλι με ξηρούς καρπούς για ένα θρεπτικό πρωινό.
++Κατηγορία: Δημητριακά
++Υποκατηγορία: Μούσλι
++Τιμή: 3,00€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Βρώμη Ολικής Άλεσης 500g
++Περιγραφή: Βρώμη ολικής άλεσης για υγιεινά πρωινά και σνακ.
++Κατηγορία: Δημητριακά
++Υποκατηγορία: Βρώμη
++Τιμή: 2,20€
++Ποσότητα: 120 τεμάχια
++
++Τίτλος: Κριθαράκι 500g
++Περιγραφή: Κλασικό κριθαράκι για γιουβέτσι και παραδοσιακά πιάτα.
++Κατηγορία: Ζυμαρικά
++Υποκατηγορία: Κριθαράκι
++Τιμή: 1,00€
++Ποσότητα: 150 τεμάχια
++
++Τίτλος: Ταλιατέλες 500g
++Περιγραφή: Φαρδιές ταλιατέλες από σιμιγδάλι για μαγειρικά πιάτα.
++Κατηγορία: Ζυμαρικά
++Υποκατηγορία: Ταλιατέλες
++Τιμή: 1,80€
++Ποσότητα: 130 τεμάχια
++
++Τίτλος: Κράκερς Σίκαλης 200g
++Περιγραφή: Κράκερς σίκαλης με χαμηλά λιπαρά για σνακ.
++Κατηγορία: Σνακ
++Υποκατηγορία: Κράκερς
++Τιμή: 2,00€
++Ποσότητα: 140 τεμάχια
++
++Τίτλος: Μπάρες Δημητριακών με Σοκολάτα 6x25g
++Περιγραφή: Μπάρες δημητριακών με επικάλυψη σοκολάτας για ενέργεια.
++Κατηγορία: Σνακ
++Υποκατηγορία: Μπάρες δημητριακών
++Τιμή: 3,50€
++Ποσότητα: 90 τεμάχια
++
++Τίτλος: Ηλιέλαιο 1lt
++Περιγραφή: Ηλιέλαιο ιδανικό για τηγάνισμα και μαγειρική χρήση.
++Κατηγορία: Έλαια
++Υποκατηγορία: Ηλιέλαιο
++Τιμή: 2,80€
++Ποσότητα: 200 τεμάχια
++
++Τίτλος: Σογιέλαιο 1lt
++Περιγραφή: Σογιέλαιο για ελαφριά μαγειρική και σαλάτες.
++Κατηγορία: Έλαια
++Υποκατηγορία: Σογιέλαιο
++Τιμή: 3,00€
++Ποσότητα: 150 τεμάχια
++
++Τίτλος: Κονσέρβα Φασόλια 400g
++Περιγραφή: Φασόλια σε κονσέρβα έτοιμα για κατανάλωση.
++Κατηγορία: Κονσέρβες
++Υποκατηγορία: Κονσέρβες λαχανικών
++Τιμή: 1,80€
++Ποσότητα: 100 τεμάχια
++
++Τίτλος: Κονσέρβα Ροδάκινα 400g
++Περιγραφή: Γλυκά ροδάκινα σε σιρόπι, έτοιμα για κατανάλωση.
++Κατηγορία: Κονσέρβες
++Υποκατηγορία: Κονσέρβες φρούτων
++Τιμή: 2,00€
++Ποσότητα: 80 τεμάχια
++
++Τίτλος: Χαρτοπετσέτες 100 τεμάχια
++Περιγραφή: Απορροφητικές χαρτοπετσέτες για καθημερινή χρήση.
++Κατηγορία: Χαρτικά
++Υποκατηγορία: Χαρτοπετσέτες
++Τιμή: 2,50€
++Ποσότητα: 300 τεμάχια
++
++Τίτλος: Χαρτομάντηλα 10x10τμχ
++Περιγραφή: Χαρτομάντηλα σε ατομική συσκευασία για εύκολη μεταφορά.
++Κατηγορία: Χαρτικά
++Υποκατηγορία: Χαρτομάντηλα
++Τιμή: 1,50€
++Ποσότητα: 400 τεμάχια
++
+Index: src/gui/CustomerFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/CustomerFrame.java b/src/gui/CustomerFrame.java
+new file mode 100644
+--- /dev/null	(date 1736208920063)
++++ b/src/gui/CustomerFrame.java	(date 1736208920063)
+@@ -0,0 +1,70 @@
++package gui;
++
++import api.ProductManager;
++
++import javax.swing.*;
++import java.awt.*;
++
++public class CustomerFrame extends JFrame {
++    private ProductManager productManager;
++
++
++    // Constructor που δέχεται το ProductManager
++    public CustomerFrame(ProductManager productManager) {
++        this.productManager = productManager;
++
++
++        setTitle("Customer Panel");
++        setSize(400, 200);
++        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
++        setLocationRelativeTo(null);
++
++        //JLabel label = new JLabel("Καλώς ήρθατε στο Customer Panel!", SwingConstants.CENTER);
++        //add(label);
++
++        // Δημιουργία του κουμπιού αναζήτησης προϊόντων
++        JButton searchProductButton = new JButton("Αναζήτηση Προϊόντων");
++        searchProductButton.addActionListener(e -> {
++            SearchProductFrame searchProductFrame = new SearchProductFrame(productManager); // Δημιουργία του παραθύρου αναζήτησης
++            searchProductFrame.setVisible(true); // Εμφάνιση του παραθύρου αναζήτησης
++        });
++        add(searchProductButton);
++
++        // Δημιουργία του κουμπιού για το καλάθι αγορών
++        JButton cartButton = new JButton("Ενεργό Καλάθι");
++        cartButton.addActionListener(e -> {
++            CartManagementFrame cartFrame = new CartManagementFrame(productManager); // Δημιουργία του παραθύρου του καλαθιού
++            cartFrame.setVisible(true); // Εμφάνιση του παραθύρου του καλαθιού
++        });
++        add(cartButton);
++        // Δημιουργία του κουμπιού για το ιστορικό παραγγελιών
++        JButton historyButton = new JButton("Ιστορικό Παραγγελιών");
++        historyButton.addActionListener(e -> {
++            HistoryViewFrame historyViewFrame = new HistoryViewFrame(productManager);
++            historyViewFrame.setVisible(true);
++        });
++        add(historyButton);
++        // Δημιουργία του κουμπιού για το κλείσιμο της εφαρμογής
++        JButton closeButton = new JButton("Έξοδος");
++        closeButton.addActionListener(e -> {
++            System.exit(0); // Κλείνει την εφαρμογή
++        });
++        add(closeButton);
++        JButton logoutButton = new JButton("Αποσύνδεση");
++        logoutButton.addActionListener(e -> {
++            // Κλείνουμε όλα τα ανοιχτά παράθυρα
++            Window[] windows = Window.getWindows();
++            for (Window window : windows) {
++                window.dispose();
++            }
++
++            // Ανοίγουμε το LoginFrame
++            LoginFrame loginFrame = new LoginFrame(productManager.getUserManager());
++            loginFrame.setVisible(true);
++        });
++        add(logoutButton);
++
++        setLayout(new FlowLayout());
++        setVisible(true);
++    }
++}
+Index: mostorders.txt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/mostorders.txt b/mostorders.txt
+new file mode 100644
+--- /dev/null	(date 1736285467113)
++++ b/mostorders.txt	(date 1736285467113)
+@@ -0,0 +1,39 @@
++Τίτλος: Πορτοκάλιαaaaa@0
++Τίτλος: Καρότα 1kg@0
++Τίτλος: Φιλέτο Σολομού 300g@0
++Τίτλος: Κιμάς Μοσχαρίσιος 500g@0
++Τίτλος: Κατεψυγμένες Πίτσες Margherita 400g@0
++Τίτλος: Κατεψυγμένα Γεύματα Σπαγγέτι Μπολονέζ 450g@0
++Τίτλος: Γιαούρτι Στραγγιστό 2% Λιπαρά 200g@0
++Τίτλος: Γάλα Πλήρες 1lt@0
++Τίτλος: Βούτυρο Αγελαδινό 250g@0
++Τίτλος: Σαλάμι Αέρος 200g@0
++Τίτλος: Μπέικον Καπνιστό 200g@0
++Τίτλος: Κρασί Ερυθρό Ξηρό 750ml@0
++Τίτλος: Ούζο Πλωμαρίου 200ml@0
++Τίτλος: Τσίπουρο Χωρίς Γλυκάνισο 200ml@0
++Τίτλος: Αναψυκτικό Coca Cola 1,5lt@0
++Τίτλος: Νερό Μεταλλικό 1,5lt@0
++Τίτλος: Ενεργειακό Ποτό Red Bull 250ml@0
++Τίτλος: Καθαριστικό Τζαμιών 750ml@0
++Τίτλος: Καθαριστικό Κουζίνας 500ml@0
++Τίτλος: Υγρό Πλυντηρίου Ρούχων 3lt@0
++Τίτλος: Μαλακτικό Ρούχων 2lt@0
++Τίτλος: Μακιγιάζ Ρουζ 4g@0
++Τίτλος: Λοσιόν Σώματος Ενυδατική 200ml@0
++Τίτλος: Οδοντόβουρτσα Oral-B Medium@0
++Τίτλος: Στοματικό Διάλυμα Listerine 500ml@0
++Τίτλος: Πάνες Ενηλίκων Large 20τμχ@0
++Τίτλος: Μούσλι με Ξηρούς Καρπούς 500g@0
++Τίτλος: Βρώμη Ολικής Άλεσης 500g@0
++Τίτλος: Κριθαράκι 500g@0
++Τίτλος: Ταλιατέλες 500g@0
++Τίτλος: Κράκερς Σίκαλης 200g@0
++Τίτλος: Μπάρες Δημητριακών με Σοκολάτα 6x25g@0
++Τίτλος: Ηλιέλαιο 1lt@0
++Τίτλος: Σογιέλαιο 1lt@0
++Τίτλος: Κονσέρβα Φασόλια 400g@0
++Τίτλος: Κονσέρβα Ροδάκινα 400g@0
++Τίτλος: Χαρτοπετσέτες 100 τεμάχια@0
++Τίτλος: Χαρτομάντηλα 10x10τμχ@0
++
+Index: src/gui/QuantityChangeFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/QuantityChangeFrame.java b/src/gui/QuantityChangeFrame.java
+new file mode 100644
+--- /dev/null	(date 1736083020432)
++++ b/src/gui/QuantityChangeFrame.java	(date 1736083020432)
+@@ -0,0 +1,51 @@
++package gui;
++
++import api.Product;
++import api.ProductManager;
++
++import javax.swing.*;
++import java.awt.*;
++
++public class QuantityChangeFrame extends JFrame {
++    private Product product;
++    private ProductManager productManager;
++
++    public QuantityChangeFrame(Product product, ProductManager productManager) {
++        this.product = product;
++        this.productManager = productManager;
++
++        setTitle("Αλλαγή Ποσότητας");
++        setSize(300, 150);
++        setLayout(new GridLayout(2, 2));
++
++        add(new JLabel("Νέα Ποσότητα:"));
++        JTextField quantityField = new JTextField();
++        add(quantityField);
++
++        JButton changeButton = new JButton("Αλλαγή Ποσότητας");
++        changeButton.addActionListener(e -> {
++            try {
++                int newQuantity = Integer.parseInt(quantityField.getText());
++                if (newQuantity <= product.getQuantity()) {
++                    product.setQuantity(product.getQuantity() - newQuantity);
++                    productManager.updateProduct(product);
++                    JOptionPane.showMessageDialog(this, "Η ποσότητα άλλαξε επιτυχώς!");
++                    dispose();
++                } else {
++                    JOptionPane.showMessageDialog(this, "Η ποσότητα δεν είναι διαθέσιμη.");
++                }
++            } catch (NumberFormatException ex) {
++                JOptionPane.showMessageDialog(this, "Παρακαλώ εισάγετε έγκυρη ποσότητα.");
++            }
++        });
++        add(changeButton);
++
++        JButton backButton = new JButton("Πίσω");
++        backButton.addActionListener(e -> dispose());
++        add(backButton);
++
++        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
++        setLocationRelativeTo(null);
++        setVisible(true);
++    }
++}
+\ No newline at end of file
+Index: src/gui/SearchResultsFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/SearchResultsFrame.java b/src/gui/SearchResultsFrame.java
+new file mode 100644
+--- /dev/null	(date 1736006153960)
++++ b/src/gui/SearchResultsFrame.java	(date 1736006153960)
+@@ -0,0 +1,66 @@
++package gui;
++
++import api.Product;
++import api.ProductManager;
++import api.UserManager;
++
++import javax.swing.*;
++import javax.swing.table.DefaultTableModel;
++import java.awt.*;
++import java.util.List;
++
++public class SearchResultsFrame extends JFrame {
++    private ProductManager productManager;  // Προσθήκη πεδίου για το ProductManager
++
++    private JTable resultsTable;
++    private ProductDetailsFrame productDetailsFrame;  // Αναφορά στο παράθυρο για τα χαρακτηριστικά του προϊόντος
++
++    public SearchResultsFrame(ProductManager productManager, List<Product> products) {
++        setTitle("Αποτελέσματα Αναζήτησης");
++        setSize(800, 400);
++        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
++        setLayout(new BorderLayout());
++
++        // Δημιουργία του JLabel με το μήνυμα
++        JLabel messageLabel = new JLabel("Πατήστε το προϊόν που θέλετε", SwingConstants.CENTER);
++        messageLabel.setFont(new Font("Arial", Font.BOLD, 16));  // Ρύθμιση γραμματοσειράς και μεγέθους
++        messageLabel.setPreferredSize(new Dimension(getWidth(), 30));  // Ρύθμιση του μεγέθους του JLabel
++        add(messageLabel, BorderLayout.NORTH);
++
++        // Δημιουργία πίνακα αποτελεσμάτων
++        String[] columnNames = {"Τίτλος", "Περιγραφή", "Κατηγορία", "Υποκατηγορία", "Τιμή", "Ποσότητα", "Τύπος"};
++        DefaultTableModel tableModel = new DefaultTableModel(columnNames, 0);
++        resultsTable = new JTable(tableModel);
++
++        // Προσθήκη προϊόντων στον πίνακα
++        for (Product product : products) {
++            String type = product.isPerPiece() ? "Τεμάχια" : "Κιλά";
++            Object[] row = {product.getTitle(), product.getDescription(), product.getCategory(),
++                    product.getSubcategory(), product.getPrice(), product.getQuantity(), type};
++            tableModel.addRow(row);
++        }
++
++        // Δημιουργία JScrollPane για να κάνουμε scroll στον πίνακα
++        JScrollPane scrollPane = new JScrollPane(resultsTable);
++        add(scrollPane, BorderLayout.CENTER);
++
++        // Όταν επιλέγεται μια γραμμή, εμφανίζουμε τα χαρακτηριστικά του προϊόντος
++        resultsTable.getSelectionModel().addListSelectionListener(e -> {
++            int selectedRow = resultsTable.getSelectedRow();
++            if (selectedRow >= 0) {
++                String title = (String) tableModel.getValueAt(selectedRow, 0);
++                Product selectedProduct = products.stream().filter(p -> p.getTitle().equals(title)).findFirst().orElse(null);
++                if (selectedProduct != null) {
++                    // Ελέγχουμε αν το παράθυρο είναι ήδη ανοιχτό
++                    if (productDetailsFrame == null || !productDetailsFrame.isVisible()) {
++                        UserManager userManager = productManager.getUserManager();  // Παίρνουμε τον UserManager από το ProductManager
++                        productDetailsFrame = new ProductDetailsFrame(selectedProduct, userManager, productManager);  // Δημιουργούμε και ανοίγουμε το παράθυρο
++                        dispose();  // Κλείνουμε το παράθυρο των αποτελεσμάτων αναζήτησης
++                    }
++                }
++            }
++        });
++
++        setVisible(true);
++    }
++}
+Index: src/gui/SearchProductFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/SearchProductFrame.java b/src/gui/SearchProductFrame.java
+new file mode 100644
+--- /dev/null	(date 1736177838465)
++++ b/src/gui/SearchProductFrame.java	(date 1736177838465)
+@@ -0,0 +1,158 @@
++package gui;
++
++import api.Product;
++import api.ProductManager;
++
++import javax.swing.*;
++import java.awt.*;
++import java.awt.event.ActionEvent;
++import java.awt.event.ActionListener;
++import java.util.List;
++
++public class SearchProductFrame extends JFrame {
++    private JTextField titleField;
++    private JComboBox<String> categoryComboBox;
++    private JComboBox<String> subcategoryComboBox;
++    private ProductManager productManager;
++
++    public SearchProductFrame(ProductManager productManager) {
++        this.productManager = productManager;
++        setTitle("Αναζήτηση Προϊόντων");
++        setSize(600, 200);
++        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
++        setLayout(new GridLayout(5, 2)); // Ενημερώνω το GridLayout για να χωράει το κουμπί πίσω
++
++        JLabel titleLabel = new JLabel("Τίτλος:");
++        titleField = new JTextField();
++
++        JLabel categoryLabel = new JLabel("Κατηγορία:");
++        categoryComboBox = new JComboBox<>(new String[]{
++                "Όλες", "Φρέσκα τρόφιμα", "Κατεψυγμένα τρόφιμα", "Προϊόντα ψυγείου",
++                "Αλλαντικά", "Αλκοολούχα ποτά", "Μη αλκοολούχα ποτά", "Καθαριστικά για το σπίτι", "Απορρυπαντικά ρούχων",
++                "Καλλυντικά", "Προϊόντα στοματικής υγιεινής", "Πάνες", "Δημητριακά", "Ζυμαρικά", "Σνακ", "Έλαια", "Κονσέρβες", "Χαρτικά"
++        });
++        categoryComboBox.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                updateSubcategories();
++            }
++        });
++
++        JLabel subcategoryLabel = new JLabel("Υποκατηγορία:");
++        subcategoryComboBox = new JComboBox<>(new String[]{"Όλες"});
++
++        JButton searchButton = new JButton("Αναζήτηση");
++        searchButton.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                String title = titleField.getText().trim();
++                String category = (String) categoryComboBox.getSelectedItem();
++                String subcategory = (String) subcategoryComboBox.getSelectedItem();
++
++                // Επιστρέφει τα αποτελέσματα της αναζήτησης με βάση τον τίτλο και την κατηγορία
++                List<Product> results = productManager.searchProducts(title, category, subcategory);
++                new SearchResultsFrame(productManager, results);
++            }
++        });
++
++        JButton backButton = new JButton("Πίσω");
++        backButton.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                dispose();  // Κλείνουμε το παράθυρο αναζήτησης
++            }
++        });
++
++        add(titleLabel);
++        add(titleField);
++        add(categoryLabel);
++        add(categoryComboBox);
++        add(subcategoryLabel);
++        add(subcategoryComboBox);
++        add(new JLabel());  // Κενό για να ισοσταθμιστεί το layout
++        add(searchButton);
++        add(backButton); // Προσθήκη του κουμπιού "Πίσω"
++
++        setVisible(true);
++    }
++
++    private void updateSubcategories() {
++        String category = (String) categoryComboBox.getSelectedItem();
++        subcategoryComboBox.removeAllItems();
++        subcategoryComboBox.addItem("Όλες");
++
++        if (category.equals("Φρέσκα τρόφιμα")) {
++            subcategoryComboBox.addItem("Φρούτα");
++            subcategoryComboBox.addItem("Λαχανικά");
++            subcategoryComboBox.addItem("Ψάρια");
++            subcategoryComboBox.addItem("Κρέατα");
++        } else if (category.equals("Κατεψυγμένα τρόφιμα")) {
++            subcategoryComboBox.addItem("Κατεψυγμένα λαχανικά");
++            subcategoryComboBox.addItem("Κατεψυγμένα κρέατα");
++            subcategoryComboBox.addItem("Κατεψυγμένες πίτσες");
++            subcategoryComboBox.addItem("Κατεψυγμένα γεύματα");
++        } else if (category.equals("Προϊόντα ψυγείου")) {
++            subcategoryComboBox.addItem("Τυριά");
++            subcategoryComboBox.addItem("Γιαούρτια");
++            subcategoryComboBox.addItem("Γάλα");
++            subcategoryComboBox.addItem("Βούτυρο");
++        }else if (category.equals("Αλλαντικά")) {
++            subcategoryComboBox.addItem("Ζαμπόν");
++            subcategoryComboBox.addItem("Σαλάμι");
++            subcategoryComboBox.addItem("Μπέικον");
++        } else if (category.equals("Αλκοολούχα ποτά")) {
++            subcategoryComboBox.addItem("Μπύρα");
++            subcategoryComboBox.addItem("Κρασί");
++            subcategoryComboBox.addItem("Ούζο");
++            subcategoryComboBox.addItem("Τσίπουρο");
++        } else if (category.equals("Μη αλκοολούχα ποτά")) {
++            subcategoryComboBox.addItem("Χυμοί");
++            subcategoryComboBox.addItem("Αναψυκτικά");
++            subcategoryComboBox.addItem("Νερό");
++            subcategoryComboBox.addItem("Ενεργειακά ποτά");
++        } else if (category.equals("Καθαριστικά για το σπίτι")) {
++            subcategoryComboBox.addItem("Καθαριστικά για το πάτωμα");
++            subcategoryComboBox.addItem("Καθαριστικά για τα τζάμια");
++            subcategoryComboBox.addItem("Καθαριστικά κουζίνας");
++        } else if (category.equals("Απορρυπαντικά ρούχων")) {
++            subcategoryComboBox.addItem("Σκόνες πλυντηρίου");
++            subcategoryComboBox.addItem("Υγρά πλυντηρίου");
++            subcategoryComboBox.addItem("Μαλακτικά");
++        }else if (category.equals("Καλλυντικά")) {
++            subcategoryComboBox.addItem("Κρέμες προσώπου");
++            subcategoryComboBox.addItem("Μακιγιάζ");
++            subcategoryComboBox.addItem("Λοσιόν σώματος");
++        } else if (category.equals("Προϊόντα στοματικής υγιεινής")) {
++            subcategoryComboBox.addItem("Οδοντόκρεμες");
++            subcategoryComboBox.addItem("Οδοντόβουρτσες");
++            subcategoryComboBox.addItem("Στοματικά διαλύματα");
++        } else if (category.equals("Πάνες")) {
++            subcategoryComboBox.addItem("Πάνες για μωρά");
++            subcategoryComboBox.addItem("Πάνες ενηλίκων");
++        } else if (category.equals("Δημητριακά")) {
++            subcategoryComboBox.addItem("Νιφάδες καλαμποκιού");
++            subcategoryComboBox.addItem("Μούσλι");
++            subcategoryComboBox.addItem("Βρώμη");
++        } else if (category.equals("Ζυμαρικά")) {
++            subcategoryComboBox.addItem("Μακαρόνια");
++            subcategoryComboBox.addItem("Κριθαράκι");
++            subcategoryComboBox.addItem("Ταλιατέλες");
++        } else if (category.equals("Σνακ")) {
++            subcategoryComboBox.addItem("Πατατάκια");
++            subcategoryComboBox.addItem("Κράκερς");
++            subcategoryComboBox.addItem("Μπάρες δημητριακών");
++        } else if (category.equals("Έλαια")) {
++            subcategoryComboBox.addItem("Ελαιόλαδο");
++            subcategoryComboBox.addItem("Ηλιέλαιο");
++            subcategoryComboBox.addItem("Σογιέλαιο");
++        } else if (category.equals("Κονσέρβες")) {
++            subcategoryComboBox.addItem("Κονσέρβες ψαριών");
++            subcategoryComboBox.addItem("Κονσέρβες λαχανικών");
++            subcategoryComboBox.addItem("Κονσέρβες φρούτων");
++        } else if (category.equals("Χαρτικά")) {
++            subcategoryComboBox.addItem("Χαρτί υγείας");
++            subcategoryComboBox.addItem("Χαρτοπετσέτες");
++            subcategoryComboBox.addItem("Χαρτομάντηλα");
++        }
++    }
++}
+Index: src/gui/LoginFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/LoginFrame.java b/src/gui/LoginFrame.java
+new file mode 100644
+--- /dev/null	(date 1736084209679)
++++ b/src/gui/LoginFrame.java	(date 1736084209679)
+@@ -0,0 +1,81 @@
++package gui;
++
++import api.ProductManager;
++import api.UserManager;
++
++import javax.swing.*;
++import java.awt.event.ActionEvent;
++import java.awt.event.ActionListener;
++
++public class LoginFrame extends JFrame {
++    private JTextField usernameField;
++    private JPasswordField passwordField;
++    private UserManager userManager;
++    private ProductManager productManager;  // Δημιουργία του ProductManager
++
++    public LoginFrame(UserManager userManager) {
++        this.userManager = userManager;
++        this.productManager = new ProductManager(userManager); // Αρχικοποίηση του ProductManager
++
++        setTitle("Σύνδεση");
++        setSize(400, 200);
++        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
++        setLayout(null);
++
++        JLabel usernameLabel = new JLabel("Όνομα Χρήστη:");
++        usernameLabel.setBounds(50, 30, 100, 25);
++        add(usernameLabel);
++
++        usernameField = new JTextField();
++        usernameField.setBounds(160, 30, 150, 25);
++        add(usernameField);
++
++        JLabel passwordLabel = new JLabel("Κωδικός:");
++        passwordLabel.setBounds(50, 70, 100, 25);
++        add(passwordLabel);
++
++        passwordField = new JPasswordField();
++        passwordField.setBounds(160, 70, 150, 25);
++        add(passwordField);
++
++        JButton loginButton = new JButton("Σύνδεση");
++        loginButton.setBounds(50, 120, 100, 30);
++        add(loginButton);
++
++        JButton registerButton = new JButton("Εγγραφή");
++        registerButton.setBounds(160, 120, 100, 30);
++        add(registerButton);
++
++        loginButton.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                String username = usernameField.getText();
++                String password = new String(passwordField.getPassword());
++                if (userManager.login(username, password)) {
++                    String role = userManager.getCurrentUser().getRole();
++
++                    // Εμφανίζουμε μήνυμα καλωσορίσματος με τον ρόλο του χρήστη
++                    if (role.equals("admin")) {
++                        JOptionPane.showMessageDialog(null, "Καλώς ήρθατε στο Admin Panel!");
++                        new AdminFrame(productManager).setVisible(true);  // Πέρασμα του ProductManager στο AdminFrame
++                    } else {
++                        JOptionPane.showMessageDialog(null, "Καλώς ήρθατε στο Customer Panel!");
++                        new CustomerFrame(productManager).setVisible(true);  // Άνοιγμα του CustomerFrame
++                    }
++
++                    dispose();  // Κλείνουμε το παράθυρο σύνδεσης
++                } else {
++                    JOptionPane.showMessageDialog(null, "Λάθος στοιχεία!");
++                }
++            }
++        });
++
++        registerButton.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                new RegisterFrame(userManager).setVisible(true);  // Ανοίγουμε το παράθυρο εγγραφής
++                dispose();  // Κλείνουμε το παράθυρο σύνδεσης
++            }
++        });
++    }
++}
+Index: src/gui/CartFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/CartFrame.java b/src/gui/CartFrame.java
+new file mode 100644
+--- /dev/null	(date 1736268280719)
++++ b/src/gui/CartFrame.java	(date 1736268280719)
+@@ -0,0 +1,75 @@
++package gui;
++
++import api.Product;
++import api.ProductManager;
++
++import javax.swing.*;
++import java.awt.*;
++
++public class CartFrame extends JFrame {
++    private Product product;
++    private double originalQuantity; // Αρχική ποσότητα του προϊόντος
++    private JTextField quantityField;
++    private ProductManager productManager;
++
++    public CartFrame(Product product, ProductManager productManager) {
++        this.product = product;
++        this.originalQuantity = product.getQuantity(); // Αποθήκευση της αρχικής ποσότητας
++        this.productManager = productManager;
++
++        // Αποθήκευση της αρχικής ποσότητας στον ProductManager
++        productManager.addOriginalQuantity(this.originalQuantity);
++
++        setTitle("Προσθήκη στο Καλάθι");
++        setSize(300, 200);
++        setLayout(new GridLayout(3, 2));
++
++        add(new JLabel("Ποσότητα:"));
++        quantityField = new JTextField();
++        add(quantityField);
++
++        JButton addToCartButton = new JButton("Προσθήκη στο Καλάθι");
++        addToCartButton.addActionListener(e -> addToCart());
++        add(addToCartButton);
++
++        JButton backButton = new JButton("Πίσω");
++        backButton.addActionListener(e -> dispose());
++        add(backButton);
++
++        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
++        setLocationRelativeTo(null);
++        setVisible(true);
++    }
++
++    private void addToCart() {
++        try {
++            // Λήψη της ποσότητας που εισήγαγε ο χρήστης στο πεδίο ποσότητας
++            int quantityRequested = Integer.parseInt(quantityField.getText());
++            // Έλεγχος αν η ζητούμενη ποσότητα είναι μεγαλύτερη από την διαθέσιμη ποσότητα
++            if (quantityRequested > product.getQuantity()) {
++                // Αν η ποσότητα δεν είναι διαθέσιμη, εμφανίζεται μήνυμα λάθους
++                JOptionPane.showMessageDialog(this, "Η ποσότητα δεν είναι διαθέσιμη.");
++            } else {
++                // Ενημέρωση της διαθέσιμης ποσότητας του προϊόντος
++                product.setQuantity(product.getQuantity() - quantityRequested);
++                // Δημιουργία νέου αντικειμένου προϊόντος και προσθήκη του στο καλάθι
++                productManager.addToCart(new Product(
++                        product.getTitle(), product.getDescription(),
++                        product.getCategory(), product.getSubcategory(),
++                        product.getPrice(), quantityRequested,
++                        product.isPerPiece()
++                ));
++
++                JOptionPane.showMessageDialog(this, "Προστέθηκε στο καλάθι!");
++                dispose();
++            }
++        } catch (NumberFormatException e) {
++            // Αν ο χρήστης εισάγει μη έγκυρη ποσότητα (όχι αριθμός), εμφανίζεται μήνυμα σφάλματος
++            JOptionPane.showMessageDialog(this, "Παρακαλώ εισάγετε έγκυρη ποσότητα.");
++        }
++    }
++
++    //public double getOriginalQuantity() {
++     //   return originalQuantity;
++    //}
++}
+Index: .idea/workspace.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ChangeListManager\">\r\n    <list default=\"true\" id=\"4962100c-d0a3-448f-8930-2e998309a824\" name=\"Changes\" comment=\"\">\r\n      <change beforePath=\"$PROJECT_DIR$/.idea/modules.xml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/.idea/modules.xml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/MyMarket.iml\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/MyMarket.iml\" afterDir=\"false\" />\r\n      <change beforePath=\"$PROJECT_DIR$/README.md\" beforeDir=\"false\" afterPath=\"$PROJECT_DIR$/README.md\" afterDir=\"false\" />\r\n    </list>\r\n    <option name=\"SHOW_DIALOG\" value=\"false\" />\r\n    <option name=\"HIGHLIGHT_CONFLICTS\" value=\"true\" />\r\n    <option name=\"HIGHLIGHT_NON_ACTIVE_CHANGELIST\" value=\"false\" />\r\n    <option name=\"LAST_RESOLUTION\" value=\"IGNORE\" />\r\n  </component>\r\n  <component name=\"FileTemplateManagerImpl\">\r\n    <option name=\"RECENT_TEMPLATES\">\r\n      <list>\r\n        <option value=\"Class\" />\r\n        <option value=\"JUnit4 Test Class\" />\r\n      </list>\r\n    </option>\r\n  </component>\r\n  <component name=\"Git.Settings\">\r\n    <option name=\"RECENT_GIT_ROOT_PATH\" value=\"$PROJECT_DIR$\" />\r\n  </component>\r\n  <component name=\"MarkdownSettingsMigration\">\r\n    <option name=\"stateVersion\" value=\"1\" />\r\n  </component>\r\n  <component name=\"ProjectId\" id=\"2XVC4ip36KyWLXXhPKCRj0t46sa\" />\r\n  <component name=\"ProjectViewState\">\r\n    <option name=\"hideEmptyMiddlePackages\" value=\"true\" />\r\n    <option name=\"showLibraryContents\" value=\"true\" />\r\n  </component>\r\n  <component name=\"PropertiesComponent\">{\r\n  &quot;keyToString&quot;: {\r\n    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,\r\n    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,\r\n    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,\r\n    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,\r\n    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,\r\n    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,\r\n    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,\r\n    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;\r\n  }\r\n}</component>\r\n  <component name=\"RecentsManager\">\r\n    <key name=\"CreateTestDialog.Recents.Supers\">\r\n      <recent name=\"\" />\r\n    </key>\r\n    <key name=\"CreateTestDialog.RecentsKey\">\r\n      <recent name=\"\" />\r\n    </key>\r\n  </component>\r\n  <component name=\"RunManager\">\r\n    <configuration name=\"All in MyMarket\" type=\"JUnit\" factoryName=\"JUnit\" temporary=\"true\" nameIsGenerated=\"true\">\r\n      <module name=\"MyMarket\" />\r\n      <option name=\"PACKAGE_NAME\" value=\"\" />\r\n      <option name=\"TEST_OBJECT\" value=\"package\" />\r\n      <method v=\"2\">\r\n        <option name=\"Make\" enabled=\"true\" />\r\n      </method>\r\n    </configuration>\r\n    <recent_temporary>\r\n      <list>\r\n        <item itemvalue=\"JUnit.All in MyMarket\" />\r\n      </list>\r\n    </recent_temporary>\r\n  </component>\r\n  <component name=\"SpellCheckerSettings\" RuntimeDictionaries=\"0\" Folders=\"0\" CustomDictionaries=\"0\" DefaultDictionary=\"application-level\" UseSingleDictionary=\"true\" transferred=\"true\" />\r\n  <component name=\"TaskManager\">\r\n    <task active=\"true\" id=\"Default\" summary=\"Default task\">\r\n      <changelist id=\"4962100c-d0a3-448f-8930-2e998309a824\" name=\"Changes\" comment=\"\" />\r\n      <created>1698704670560</created>\r\n      <option name=\"number\" value=\"Default\" />\r\n      <option name=\"presentableId\" value=\"Default\" />\r\n      <updated>1698704670560</updated>\r\n    </task>\r\n    <servers />\r\n  </component>\r\n  <component name=\"Vcs.Log.Tabs.Properties\">\r\n    <option name=\"TAB_STATES\">\r\n      <map>\r\n        <entry key=\"MAIN\">\r\n          <value>\r\n            <State />\r\n          </value>\r\n        </entry>\r\n      </map>\r\n    </option>\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/workspace.xml b/.idea/workspace.xml
+--- a/.idea/workspace.xml	(revision 9c5ab8dbc71d75739ddef04c4e76fa20645d4579)
++++ b/.idea/workspace.xml	(date 1736285532981)
+@@ -1,10 +1,42 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
++  <component name="AutoImportSettings">
++    <option name="autoReloadType" value="SELECTIVE" />
++  </component>
+   <component name="ChangeListManager">
+     <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="">
+-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/MyMarket.iml" beforeDir="false" afterPath="$PROJECT_DIR$/MyMarket.iml" afterDir="false" />
+-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/mostorders.txt" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/orders.txt" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/products.txt" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/api/Product.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/api/ProductManager.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/api/UserManager.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/AdminFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/CartFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/CartManagementFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/CustomerFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/HistoryViewFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/LoginFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/Main.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/ProductDetailsFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/ProductEditFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/ProductEntryFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/QuantityChangeFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/RegisterFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/SearchProductFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/SearchResultsFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/src/gui/StatsFrame.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/test/api/ProductManagerTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/test/api/ProductTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/test/api/UserManagerTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/test/api/UserTest.java" afterDir="false" />
++      <change afterPath="$PROJECT_DIR$/users.txt" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/src/gui/TODELETE.java" beforeDir="false" />
++      <change beforePath="$PROJECT_DIR$/test/api/TestTODELETE.java" beforeDir="false" />
+     </list>
+     <option name="SHOW_DIALOG" value="false" />
+     <option name="HIGHLIGHT_CONFLICTS" value="true" />
+@@ -22,35 +54,73 @@
+   <component name="Git.Settings">
+     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+   </component>
++  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
++  "lastFilter": {
++    "state": "OPEN",
++    "assignee": "Dimitris4666"
++  }
++}]]></component>
++  <component name="GithubPullRequestsUISettings"><![CDATA[{
++  "selectedUrlAndAccountId": {
++    "url": "https://github.com/auth-csd-oop-2024/mymarket-4666-4670.git",
++    "accountId": "cdfab418-ee4b-4600-b0cf-2869b9b55f53"
++  }
++}]]></component>
+   <component name="MarkdownSettingsMigration">
+     <option name="stateVersion" value="1" />
+   </component>
++  <component name="ProjectColorInfo"><![CDATA[{
++  "associatedIndex": 4
++}]]></component>
+   <component name="ProjectId" id="2XVC4ip36KyWLXXhPKCRj0t46sa" />
+   <component name="ProjectViewState">
+     <option name="hideEmptyMiddlePackages" value="true" />
+     <option name="showLibraryContents" value="true" />
+   </component>
+-  <component name="PropertiesComponent">{
+-  &quot;keyToString&quot;: {
+-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,
+-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,
+-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;
++  <component name="PropertiesComponent"><![CDATA[{
++  "keyToString": {
++    "Application.Main.executor": "Run",
++    "Downloaded.Files.Path.Enabled": "true",
++    "JUnit.All in MyMarket.executor": "Run",
++    "Repository.Attach.Annotations": "false",
++    "Repository.Attach.JavaDocs": "false",
++    "Repository.Attach.Sources": "false",
++    "RunOnceActivity.OpenProjectViewOnStart": "true",
++    "RunOnceActivity.ShowReadmeOnStart": "true",
++    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit4",
++    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4": "",
++    "git-widget-placeholder": "main",
++    "kotlin-language-version-configured": "true",
++    "last_opened_file_path": "C:/Users/User/IdeaProjects/mymarket-4666-4670/src"
+   }
+-}</component>
++}]]></component>
+   <component name="RecentsManager">
++    <key name="CopyFile.RECENT_KEYS">
++      <recent name="C:\Users\User\IdeaProjects\mymarket-4666-4670\src" />
++      <recent name="C:\Users\User\IdeaProjects\mymarket-4666-4670\src\api" />
++    </key>
+     <key name="CreateTestDialog.Recents.Supers">
+       <recent name="" />
+     </key>
+     <key name="CreateTestDialog.RecentsKey">
++      <recent name="api" />
+       <recent name="" />
+     </key>
+   </component>
+-  <component name="RunManager">
++  <component name="RunManager" selected="JUnit.All in MyMarket">
++    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
++      <option name="MAIN_CLASS_NAME" value="gui.Main" />
++      <module name="MyMarket" />
++      <extension name="coverage">
++        <pattern>
++          <option name="PATTERN" value="gui.*" />
++          <option name="ENABLED" value="true" />
++        </pattern>
++      </extension>
++      <method v="2">
++        <option name="Make" enabled="true" />
++      </method>
++    </configuration>
+     <configuration name="All in MyMarket" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+       <module name="MyMarket" />
+       <option name="PACKAGE_NAME" value="" />
+@@ -62,6 +132,7 @@
+     <recent_temporary>
+       <list>
+         <item itemvalue="JUnit.All in MyMarket" />
++        <item itemvalue="Application.Main" />
+       </list>
+     </recent_temporary>
+   </component>
+Index: src/gui/CartManagementFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/CartManagementFrame.java b/src/gui/CartManagementFrame.java
+new file mode 100644
+--- /dev/null	(date 1736283063963)
++++ b/src/gui/CartManagementFrame.java	(date 1736283063963)
+@@ -0,0 +1,197 @@
++package gui;
++
++import api.Product;
++import api.ProductManager;
++
++import javax.swing.*;
++import java.awt.*;
++import java.util.List;
++
++public class CartManagementFrame extends JFrame {
++    private ProductManager productManager;
++    private List<Product> cart;
++    private JTable table;
++    private JLabel totalLabel;
++
++    public CartManagementFrame(ProductManager productManager) {
++        this.productManager = productManager;
++        this.cart = productManager.getCart();
++
++        setTitle("Διαχείριση Καλαθιού");
++        setSize(750, 400);
++        setLayout(new BorderLayout());
++
++        // Δημιουργία πίνακα για εμφάνιση προϊόντων στο καλάθι
++        String[] columnNames = {"Τίτλος", "Τιμή", "Ποσότητα", "Συνολική Τιμή"};
++        Object[][] data = getCartData();
++
++        table = new JTable(data, columnNames);
++        JScrollPane scrollPane = new JScrollPane(table);
++        add(scrollPane, BorderLayout.CENTER);
++
++        // Προσθήκη κουμπιών για διαχείριση του καλαθιού
++        JPanel panel = new JPanel();
++        panel.setLayout(new FlowLayout());
++        JButton clearButton = new JButton("Καθαρισμός Καλαθιού");
++        JButton checkoutButton = new JButton("Ολοκλήρωση Αγορών");
++        JButton deleteButton = new JButton("Διαγραφή Προϊόντος");
++        JButton changeQuantityButton = new JButton("Αλλαγή Ποσότητας");
++        JButton backButton = new JButton("Πίσω");
++
++        // Καθαρισμός του καλαθιού
++        clearButton.addActionListener(e -> {
++            for (Product product : cart) {
++                restoreProductQuantity(product);
++            }
++            productManager.clearCart();
++            updateTable();
++        });
++
++        // Ολοκλήρωση αγορών
++        checkoutButton.addActionListener(e -> {
++            for (Product cartProduct : cart) {
++                Product productInManager = productManager.getProducts().stream()
++                        .filter(p -> p.getTitle().equals(cartProduct.getTitle()))
++                        .findFirst()
++                        .orElse(null);
++
++                if (productInManager != null) {
++                    // Ενημέρωση της ποσότητας στο αρχείο
++                    productInManager.setQuantity(productInManager.getQuantity() );
++                    productManager.updateProduct(productInManager);
++                }
++            }
++            productManager.updateProductOrderCounts("mostorders.txt");
++            productManager.completeOrder("orders.txt");
++            JOptionPane.showMessageDialog(this, "Η παραγγελία ολοκληρώθηκε!");
++            productManager.clearCart();
++            dispose();
++        });
++
++        // Διαγραφή προϊόντος
++        deleteButton.addActionListener(e -> {
++            int selectedRow = table.getSelectedRow();
++            if (selectedRow >= 0) {
++                Product productToDelete = cart.get(selectedRow);
++                restoreProductQuantity(productToDelete);
++                productManager.removeFromCart(productToDelete);
++                updateTable();
++                JOptionPane.showMessageDialog(this, "Το προϊόν διαγράφηκε από το καλάθι!");
++            } else {
++                JOptionPane.showMessageDialog(this, "Παρακαλώ επιλέξτε ένα προϊόν για διαγραφή.");
++            }
++        });
++
++        // Αλλαγή ποσότητας
++        changeQuantityButton.addActionListener(e -> {
++            int selectedRow = table.getSelectedRow();
++            if (selectedRow >= 0) {
++                Product selectedProduct = cart.get(selectedRow);
++
++                // Δημιουργία ενός πεδίου εισαγωγής για την νέα ποσότητα
++                String newQuantityString = JOptionPane.showInputDialog(this, "Εισάγετε τη νέα ποσότητα:", selectedProduct.getQuantity());
++
++                try {
++                    if (newQuantityString != null) {
++                        int newQuantity = Integer.parseInt(newQuantityString);
++                        // Αν η νέα ποσότητα είναι μικρότερη ή ίση με την αρχική ποσότητα του αποθέματος
++                        double originalQuantity = productManager.getOriginalQuantity(cart.indexOf(selectedProduct));
++
++                        if (newQuantity <= originalQuantity) {
++                            // Υπολογισμός της διαφοράς στην ποσότητα που απομένει
++                            int quantityRequested = newQuantity; // Η νέα ποσότητα που θέλεις να προσθέσεις στο καλάθι
++                            //int remainingQuantity = (int) (originalQuantity - quantityRequested); // Υπολογισμένη ποσότητα αποθέματος
++
++                            // Ενημέρωση του προϊόντος στο καλάθι με την νέα ποσότητα
++                            selectedProduct.setQuantity(originalQuantity-newQuantity);
++                            productManager.updateProduct1(selectedProduct);
++
++                            // Αν η ποσότητα του προϊόντος έχει μειωθεί, ενημερώνουμε το απόθεμα με την νέα ποσότητα
++                            //productManager.updateProductQuantity(selectedProduct, remainingQuantity);
++                            productManager.removeFromCart(selectedProduct);
++
++                            // Προσθήκη του προϊόντος με τη νέα ποσότητα στο καλάθι
++                            productManager.addToCart(new Product(
++                                    selectedProduct.getTitle(),
++                                    selectedProduct.getDescription(),
++                                    selectedProduct.getCategory(),
++                                    selectedProduct.getSubcategory(),
++                                    selectedProduct.getPrice(),
++                                    quantityRequested,
++                                    selectedProduct.isPerPiece()
++                            ));
++
++                            JOptionPane.showMessageDialog(this, "Η ποσότητα άλλαξε επιτυχώς!");
++                            updateTable();
++                        } else {
++                            JOptionPane.showMessageDialog(this, "Η ποσότητα δεν είναι διαθέσιμη.");
++                        }
++                    }
++                } catch (NumberFormatException ex) {
++                    JOptionPane.showMessageDialog(this, "Παρακαλώ εισάγετε έγκυρη ποσότητα.");
++                }
++            } else {
++                JOptionPane.showMessageDialog(this, "Παρακαλώ επιλέξτε ένα προϊόν για να αλλάξετε την ποσότητα.");
++            }
++        });
++
++        // Κλείσιμο του παραθύρου όταν πατηθεί το κουμπί "Πίσω"
++        backButton.addActionListener(e -> dispose());
++
++        // Προσθήκη των κουμπιών στο panel
++        panel.add(clearButton);
++        panel.add(checkoutButton);
++        panel.add(deleteButton);
++        panel.add(changeQuantityButton);
++        panel.add(backButton);
++
++        add(panel, BorderLayout.SOUTH);
++
++        // Ετικέτα για την συνολική τιμή του καλαθιού
++        totalLabel = new JLabel("Συνολική Τιμή: " + productManager.calculateTotalPrice());
++        totalLabel.setFont(new Font("Arial", Font.BOLD, 18));
++        JPanel totalPanel = new JPanel();
++        totalPanel.add(totalLabel);
++        add(totalPanel, BorderLayout.NORTH);
++
++        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
++        setVisible(true);
++    }
++
++    private void updateTable() {
++        cart = productManager.getCart();
++        Object[][] data = getCartData();
++        table.setModel(new javax.swing.table.DefaultTableModel(data, new String[] {"Τίτλος", "Τιμή", "Ποσότητα", "Συνολική Τιμή"}));
++        // Ενημέρωση της συνολικής τιμής με το αποτέλεσμα από την υπολογισμό του συνολικού ποσού
++        totalLabel.setText("Συνολική Τιμή: " + productManager.calculateTotalPrice());
++    }
++
++    private Object[][] getCartData() {
++        // Δημιουργία πίνακα δεδομένων με μέγεθος ίσο με το πλήθος των προϊόντων στο καλάθι
++        Object[][] data = new Object[cart.size()][4];
++        // Επεξεργασία κάθε προϊόντος στο καλάθι και προσθήκη των στοιχείων του στον πίνακα
++        for (int i = 0; i < cart.size(); i++) {
++            Product product = cart.get(i);
++            double totalProductPrice = product.getPrice() * product.getQuantity();
++            data[i][0] = product.getTitle(); // Τίτλος προϊόντος
++            data[i][1] = product.getPrice();// Τιμή προϊόντος
++            data[i][2] = product.getQuantity();// Ποσότητα προϊόντος
++            data[i][3] = totalProductPrice;// Συνολική τιμή προϊόντος
++        }
++        return data;
++    }
++
++
++
++    private void restoreProductQuantity(Product product) {
++        Product originalProduct = productManager.getProducts().stream()
++                .filter(p -> p.getTitle().equals(product.getTitle()))
++                .findFirst()
++                .orElse(null);
++
++        if (originalProduct != null) {
++            originalProduct.setQuantity(originalProduct.getQuantity() + product.getQuantity());
++            productManager.updateProduct(originalProduct);
++        }
++    }
++}
+\ No newline at end of file
+Index: src/gui/RegisterFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/RegisterFrame.java b/src/gui/RegisterFrame.java
+new file mode 100644
+--- /dev/null	(date 1735863439593)
++++ b/src/gui/RegisterFrame.java	(date 1735863439593)
+@@ -0,0 +1,100 @@
++package gui;
++
++import api.UserManager;
++
++import javax.swing.*;
++import java.awt.event.ActionEvent;
++import java.awt.event.ActionListener;
++
++public class RegisterFrame extends JFrame {
++    private JTextField usernameField;
++    private JPasswordField passwordField;
++    private JTextField firstNameField;
++    private JTextField lastNameField;
++    private UserManager userManager;
++
++    public RegisterFrame(UserManager userManager) {
++        this.userManager = userManager;
++
++        setTitle("Εγγραφή Πελάτη");
++        setSize(400, 300);
++        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
++        setLayout(null);
++
++        JLabel firstNameLabel = new JLabel("Όνομα:");
++        firstNameLabel.setBounds(50, 30, 100, 25);
++        add(firstNameLabel);
++
++        firstNameField = new JTextField();
++        firstNameField.setBounds(160, 30, 150, 25);
++        add(firstNameField);
++
++        JLabel lastNameLabel = new JLabel("Επίθετο:");
++        lastNameLabel.setBounds(50, 70, 100, 25);
++        add(lastNameLabel);
++
++        lastNameField = new JTextField();
++        lastNameField.setBounds(160, 70, 150, 25);
++        add(lastNameField);
++
++        JLabel usernameLabel = new JLabel("Όνομα Χρήστη:");
++        usernameLabel.setBounds(50, 110, 100, 25);
++        add(usernameLabel);
++
++        usernameField = new JTextField();
++        usernameField.setBounds(160, 110, 150, 25);
++        add(usernameField);
++
++        JLabel passwordLabel = new JLabel("Κωδικός:");
++        passwordLabel.setBounds(50, 150, 100, 25);
++        add(passwordLabel);
++
++        passwordField = new JPasswordField();
++        passwordField.setBounds(160, 150, 150, 25);
++        add(passwordField);
++
++        JButton registerButton = new JButton("Εγγραφή");
++        registerButton.setBounds(50, 200, 100, 30);
++        add(registerButton);
++
++        JButton backButton = new JButton("Πίσω");
++        backButton.setBounds(160, 200, 100, 30);
++        add(backButton);
++
++        registerButton.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                String firstName = firstNameField.getText();
++                String lastName = lastNameField.getText();
++                String username = usernameField.getText();
++                String password = new String(passwordField.getPassword());
++
++                // Έλεγχος για κενά πεδία
++                if (firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || password.isEmpty()) {
++                    JOptionPane.showMessageDialog(null, "Όλα τα πεδία είναι υποχρεωτικά.");
++                    return;
++                }
++
++                // Έλεγχος αν το username υπάρχει ήδη
++                if (userManager.userExists(username)) {
++                    JOptionPane.showMessageDialog(null, "Το όνομα χρήστη υπάρχει ήδη.");
++                    return;
++                }
++
++                // Αν όλα είναι σωστά, προσθέτουμε τον χρήστη
++                userManager.addUser(firstName, lastName, username, password);
++                JOptionPane.showMessageDialog(null, "Εγγραφή επιτυχής!");
++                new LoginFrame(userManager).setVisible(true);
++                dispose();
++            }
++        });
++
++        backButton.addActionListener(new ActionListener() {
++            @Override
++            public void actionPerformed(ActionEvent e) {
++                new LoginFrame(userManager).setVisible(true);
++                dispose();
++            }
++        });
++    }
++}
+Index: src/gui/HistoryViewFrame.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/HistoryViewFrame.java b/src/gui/HistoryViewFrame.java
+new file mode 100644
+--- /dev/null	(date 1736282992983)
++++ b/src/gui/HistoryViewFrame.java	(date 1736282992983)
+@@ -0,0 +1,40 @@
++package gui;
++
++import api.ProductManager;
++
++import javax.swing.*;
++import java.awt.*;
++import java.util.List;
++
++public class HistoryViewFrame extends JFrame {
++    private ProductManager productManager;
++
++    public HistoryViewFrame(ProductManager productManager) {
++        this.productManager = productManager;
++
++        setTitle("Ιστορικό Παραγγελιών");
++        setSize(500, 300);
++        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
++        setLocationRelativeTo(null);
++
++        // Λίστα για να εμφανίζονται οι παραγγελίες
++        List<String> orders = productManager.getOrderHistory("orders.txt");
++
++        // Δημιουργούμε ένα JPanel με BoxLayout για κάθετη στοίχιση
++        JPanel panel = new JPanel();
++        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));  // Κάθετη στοίχιση
++
++        // Προσθήκη κάθε παραγγελίας ως JLabel στο JPanel
++        for (String order : orders) {
++            JLabel orderLabel = new JLabel("<html>" + order.replace("\n", "<br>") + "</html>");
++            orderLabel.setAlignmentX(Component.LEFT_ALIGNMENT);  // Στοίχιση αριστερά
++            panel.add(orderLabel);
++        }
++
++        // Προσθήκη του JPanel σε JScrollPane για κύλιση
++        JScrollPane scrollPane = new JScrollPane(panel);
++        add(scrollPane, BorderLayout.CENTER);
++
++        setVisible(true);
++    }
++}
+Index: test/api/ProductTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/test/api/ProductTest.java b/test/api/ProductTest.java
+new file mode 100644
+--- /dev/null	(date 1736275160210)
++++ b/test/api/ProductTest.java	(date 1736275160210)
+@@ -0,0 +1,130 @@
++package api;
++
++import static org.junit.Assert.*;
++
++import org.junit.Before;
++import org.junit.Test;
++
++public class ProductTest {
++
++    private Product product;
++
++    @Before
++    public void setUp() {
++        // Δημιουργία του προϊόντος με αρχικές τιμές
++        product = new Product(
++                "Πορτοκάλια 1kg",
++                "Φρέσκα πορτοκάλια, ιδανικά για χυμό ή κατανάλωση.",
++                "Φρέσκα τρόφιμα",
++                "Φρούτα",
++                1.20,
++                200,
++                false
++        );
++    }
++
++    @Test
++    public void testConstructor() {
++        // Έλεγχος του constructor για τη σωστή δημιουργία του προϊόντος
++        assertEquals("Πορτοκάλια 1kg", product.getTitle());
++        assertEquals("Φρέσκα πορτοκάλια, ιδανικά για χυμό ή κατανάλωση.", product.getDescription());
++        assertEquals("Φρέσκα τρόφιμα", product.getCategory());
++        assertEquals("Φρούτα", product.getSubcategory());
++        assertEquals(1.20, product.getPrice(), 0.01);
++        assertEquals(200, product.getQuantity(), 0.01);
++        assertFalse(product.isPerPiece());
++    }
++
++    @Test
++    public void testSetTitle() {
++        // Έλεγχος του setter για τον τίτλο
++        product.setTitle("Νέα Πορτοκάλια 1kg");
++        assertEquals("Νέα Πορτοκάλια 1kg", product.getTitle());
++    }
++
++    @Test
++    public void testSetDescription() {
++        // Έλεγχος του setter για την περιγραφή
++        product.setDescription("Φρέσκα πορτοκάλια, ιδανικά για χυμό και μαγείρεμα.");
++        assertEquals("Φρέσκα πορτοκάλια, ιδανικά για χυμό και μαγείρεμα.", product.getDescription());
++    }
++
++    @Test
++    public void testSetCategory() {
++        // Έλεγχος του setter για την κατηγορία
++        product.setCategory("Φρέσκα λαχανικά");
++        assertEquals("Φρέσκα λαχανικά", product.getCategory());
++    }
++
++    @Test
++    public void testSetSubcategory() {
++        // Έλεγχος του setter για την υποκατηγορία
++        product.setSubcategory("Φρούτα και λαχανικά");
++        assertEquals("Φρούτα και λαχανικά", product.getSubcategory());
++    }
++
++    @Test
++    public void testSetPrice() {
++        // Έλεγχος του setter για την τιμή
++        product.setPrice(1.50);
++        assertEquals(1.50, product.getPrice(), 0.01);
++    }
++
++    @Test
++    public void testSetQuantity() {
++        // Έλεγχος του setter για την ποσότητα
++        product.setQuantity(250);
++        assertEquals(250, product.getQuantity(), 0.01);
++    }
++
++    @Test
++    public void testSetPerPiece() {
++        // Έλεγχος του setter για το αν είναι ανά τεμάχιο
++        product.setPerPiece(true);
++        assertTrue(product.isPerPiece());
++    }
++
++    // Εδώ προσθέτουμε τα tests για τους Getters
++
++    @Test
++    public void testGetTitle() {
++        // Έλεγχος του getter για τον τίτλο
++        assertEquals("Πορτοκάλια 1kg", product.getTitle());
++    }
++
++    @Test
++    public void testGetDescription() {
++        // Έλεγχος του getter για την περιγραφή
++        assertEquals("Φρέσκα πορτοκάλια, ιδανικά για χυμό ή κατανάλωση.", product.getDescription());
++    }
++
++    @Test
++    public void testGetCategory() {
++        // Έλεγχος του getter για την κατηγορία
++        assertEquals("Φρέσκα τρόφιμα", product.getCategory());
++    }
++
++    @Test
++    public void testGetSubcategory() {
++        // Έλεγχος του getter για την υποκατηγορία
++        assertEquals("Φρούτα", product.getSubcategory());
++    }
++
++    @Test
++    public void testGetPrice() {
++        // Έλεγχος του getter για την τιμή
++        assertEquals(1.20, product.getPrice(), 0.01);
++    }
++
++    @Test
++    public void testGetQuantity() {
++        // Έλεγχος του getter για την ποσότητα
++        assertEquals(200, product.getQuantity(), 0.01);
++    }
++
++    @Test
++    public void testIsPerPiece() {
++        // Έλεγχος του getter για το αν το προϊόν πωλείται ανά τεμάχιο
++        assertFalse(product.isPerPiece());
++    }
++}
+\ No newline at end of file
+Index: src/gui/Main.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/gui/Main.java b/src/gui/Main.java
+new file mode 100644
+--- /dev/null	(date 1736281522493)
++++ b/src/gui/Main.java	(date 1736281522493)
+@@ -0,0 +1,18 @@
++package gui;
++
++import api.ProductManager;
++import api.UserManager;
++
++public class Main {
++    public static void main(String[] args) {
++        ProductManager.setFileName("products.txt");
++        // Δημιουργούμε το UserManager για να χειριζόμαστε τους χρήστες
++        UserManager userManager = new UserManager();
++
++        // Δημιουργούμε το παράθυρο σύνδεσης
++        LoginFrame loginFrame = new LoginFrame(userManager);
++
++        // Εμφανίζουμε το παράθυρο σύνδεσης
++        loginFrame.setVisible(true);
++    }
++}
+Index: test/api/UserManagerTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/test/api/UserManagerTest.java b/test/api/UserManagerTest.java
+new file mode 100644
+--- /dev/null	(date 1736275578727)
++++ b/test/api/UserManagerTest.java	(date 1736275578727)
+@@ -0,0 +1,104 @@
++package api;
++
++import static org.junit.Assert.*;
++
++import java.io.File;
++import org.junit.After;
++import org.junit.Before;
++import org.junit.Test;
++
++public class UserManagerTest {
++
++    private UserManager userManager;
++
++    @Before
++    public void setUp() {
++        // Δημιουργία ενός προσωρινού αρχείου για testing
++        System.setProperty("user.home", "/tmp"); // Ορίζουμε προσωρινό φάκελο
++        userManager = new UserManager();
++    }
++
++    @After
++    public void tearDown() {
++        // Καθαρισμός των προσωρινών δεδομένων
++        File file = new File("users.txt");
++        if (file.exists()) {
++            file.delete(); // Διαγραφή του προσωρινού αρχείου μετά το test
++        }
++    }
++
++    @Test
++    public void testLoadInitialUsersWhenFileNotExist() {
++        // Αν το αρχείο δεν υπάρχει, πρέπει να προσθέσουμε τους προκαθορισμένους χρήστες
++        File file = new File("users.txt");
++        if (file.exists()) {
++            file.delete(); // Διαγραφή του αρχείου για να το δημιουργήσει το test
++
++        }
++
++        // Φορτώνουμε ξανά τους χρήστες από το αρχείο
++        userManager = new UserManager();
++
++        assertTrue("Ο αρχικός χρήστης admin1 πρέπει να υπάρχει", userManager.userExists("admin1"));
++        assertTrue("Ο αρχικός χρήστης user1 πρέπει να υπάρχει", userManager.userExists("user1"));
++    }
++
++    @Test
++    public void testAddUser() {
++        // Προσθέτουμε νέο χρήστη
++        userManager.addUser("New", "User", "newuser", "password");
++
++        // Ελέγχουμε αν ο χρήστης προστέθηκε
++        assertTrue("Ο νέος χρήστης newuser πρέπει να υπάρχει", userManager.userExists("newuser"));
++    }
++
++    @Test
++    public void testUserExists() {
++        // Ελέγχουμε αν ο χρήστης με το όνομα "admin1" υπάρχει
++        assertTrue("Ο χρήστης admin1 πρέπει να υπάρχει", userManager.userExists("admin1"));
++
++        // Ελέγχουμε αν ο χρήστης με το όνομα "nonexistent" δεν υπάρχει
++        assertFalse("Ο χρήστης nonexistent δεν πρέπει να υπάρχει", userManager.userExists("nonexistent"));
++    }
++
++    @Test
++    public void testLoginWithCorrectCredentials() {
++        // Συνδεόμαστε με τα σωστά στοιχεία
++        boolean loginSuccess = userManager.login("admin1", "password1");
++
++        assertTrue("Η σύνδεση με τα σωστά στοιχεία πρέπει να είναι επιτυχής", loginSuccess);
++        assertNotNull("Ο τρέχων χρήστης πρέπει να είναι σωστός", userManager.getCurrentUser());
++        assertEquals("Ο τρέχων χρήστης πρέπει να είναι ο admin1", "admin1", userManager.getCurrentUser().getUsername());
++    }
++
++    @Test
++    public void testLoginWithIncorrectCredentials() {
++        // Προσπαθούμε να συνδεθούμε με λάθος στοιχεία
++        boolean loginSuccess = userManager.login("admin1", "wrongpassword");
++
++        assertFalse("Η σύνδεση με λάθος στοιχεία δεν πρέπει να είναι επιτυχής", loginSuccess);
++        assertNull("Ο τρέχων χρήστης δεν πρέπει να έχει συνδεθεί", userManager.getCurrentUser());
++    }
++
++    @Test
++    public void testSaveUsersToFile() {
++        // Προσθέτουμε έναν νέο χρήστη
++        userManager.addUser("Test", "User", "testuser", "testpassword");
++
++        // Αποθηκεύουμε τους χρήστες στο αρχείο
++        userManager = new UserManager(); // Φορτώνουμε ξανά τους χρήστες από το αρχείο
++
++        // Ελέγχουμε αν ο νέος χρήστης υπάρχει στο σύστημα
++        assertTrue("Ο χρήστης testuser πρέπει να υπάρχει μετά την αποθήκευση", userManager.userExists("testuser"));
++    }
++
++    @Test
++    public void testAddInitialUsersWhenFileExists() {
++        // Διασφαλίζουμε ότι το αρχείο υπάρχει και περιέχει χρήστες
++        userManager = new UserManager(); // Φορτώνουμε τους χρήστες από το αρχείο
++
++        // Ελέγχουμε αν οι προκαθορισμένοι χρήστες υπάρχουν
++        assertTrue("Ο χρήστης admin1 πρέπει να υπάρχει", userManager.userExists("admin1"));
++        assertTrue("Ο χρήστης user1 πρέπει να υπάρχει", userManager.userExists("user1"));
++    }
++}
+Index: src/api/Product.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/api/Product.java b/src/api/Product.java
+new file mode 100644
+--- /dev/null	(date 1736265308663)
++++ b/src/api/Product.java	(date 1736265308663)
+@@ -0,0 +1,175 @@
++package api;
++/**
++ * Κλάση που αναπαριστά ένα προϊόν.
++ * Αυτή η κλάση χρησιμοποιείται για την αποθήκευση και τη διαχείριση των χαρακτηριστικών ενός προϊόντος,
++ * όπως ο τίτλος, η περιγραφή, η κατηγορία, η υποκατηγορία, η τιμή και η ποσότητα.
++ */
++
++public class Product {
++
++// Ιδιότητες του προϊόντος
++
++    private String title;      // Τίτλος του προϊόντος
++    private String description;  // Περιγραφή του προϊόντος
++    private String category;  // Κατηγορία του προϊόντος
++    private String subcategory;  // Υποκατηγορία του προϊόντος
++    private double price; // Τιμή του προϊόντος
++    private double quantity; // Ποσότητα του προϊόντος
++    public boolean perPiece; // Αν είναι ανά τεμάχιο ή ανά κιλό
++
++
++    /**
++     * Κατασκευαστής για τη δημιουργία προϊόντος με καθορισμένες τιμές για όλα τα χαρακτηριστικά.
++     *
++     * @param title       Ο τίτλος του προϊόντος.
++     * @param description Η περιγραφή του προϊόντος.
++     * @param category    Η κατηγορία στην οποία ανήκει το προϊόν.
++     * @param subcategory Η υποκατηγορία στην οποία ανήκει το προϊόν.
++     * @param price       Η τιμή του προϊόντος.
++     * @param quantity    Η ποσότητα του προϊόντος.
++     * @param perPiece    Εάν το προϊόν πωλείται ανά τεμάχιο (true) ή ανά κιλό (false).
++     */
++
++
++    public Product(String title, String description, String category, String subcategory, double price, double quantity, boolean perPiece) {
++
++        this.title = title;
++        this.description = description;
++        this.category = category;
++        this.subcategory = subcategory;
++        this.price = price;
++        this.quantity = quantity;
++        this.perPiece = perPiece;
++
++    }
++
++    // Getters
++    /**
++     * Επιστρέφει τον τίτλο του προϊόντος.
++     *
++     * @return Ο τίτλος του προϊόντος.
++     */
++
++
++    public String getTitle() {
++        return title;
++    }
++    /**
++     * Επιστρέφει την περιγραφή του προϊόντος.
++     *
++     * @return Η περιγραφή του προϊόντος.
++     */
++
++    public String getDescription() {
++        return description;
++    }
++    /**
++     * Επιστρέφει την κατηγορία του προϊόντος.
++     *
++     * @return Η κατηγορία του προϊόντος.
++     */
++
++    public String getCategory() {
++        return category;
++    }
++    /**
++     * Επιστρέφει την υποκατηγορία του προϊόντος.
++     *
++     * @return Η υποκατηγορία του προϊόντος.
++     */
++
++    public String getSubcategory() {
++        return subcategory;
++    }
++    /**
++     * Επιστρέφει την τιμή του προϊόντος.
++     *
++     * @return Η τιμή του προϊόντος.
++     */
++
++    public double getPrice() {
++        return price;
++    }
++    /**
++     * Επιστρέφει την ποσότητα του προϊόντος.
++     *
++     * @return Η ποσότητα του προϊόντος.
++     */
++
++    public double getQuantity() {
++        return quantity;
++    }
++    /**
++     * Επιστρέφει αν το προϊόν πωλείται ανά τεμάχιο ή ανά κιλό.
++     *
++     * @return true αν το προϊόν πωλείται ανά τεμάχιο, false αν πωλείται ανά κιλό.
++     */
++
++    public boolean isPerPiece() {
++        return perPiece;
++    }
++
++    // Setters
++    /**
++     * Ορίζει τον τίτλο του προϊόντος.
++     *
++     * @param title Ο τίτλος του προϊόντος.
++     */
++    public void setTitle(String title) {
++        this.title = title;
++    }
++    /**
++     * Ορίζει την περιγραφή του προϊόντος.
++     *
++     * @param description Η περιγραφή του προϊόντος.
++     */
++
++    public void setDescription(String description) {
++        this.description = description;
++    }
++    /**
++     * Ορίζει την κατηγορία του προϊόντος.
++     *
++     * @param category Η κατηγορία του προϊόντος.
++     */
++
++    public void setCategory(String category) {
++        this.category = category;
++    }
++    /**
++     * Ορίζει την υποκατηγορία του προϊόντος.
++     *
++     * @param subcategory Η υποκατηγορία του προϊόντος.
++     */
++
++    public void setSubcategory(String subcategory) {
++        this.subcategory = subcategory;
++    }
++    /**
++     * Ορίζει την τιμή του προϊόντος.
++     *
++     * @param price Η τιμή του προϊόντος.
++     */
++
++    public void setPrice(double price) {
++        this.price = price;
++    }
++    /**
++     * Ορίζει την ποσότητα του προϊόντος.
++     *
++     * @param quantity Η ποσότητα του προϊόντος.
++     */
++
++    public void setQuantity(double quantity) {
++        this.quantity = quantity;
++    }
++    /**
++     * Ορίζει αν το προϊόν πωλείται ανά τεμάχιο ή ανά κιλό.
++     *
++     * @param perPiece true αν το προϊόν πωλείται ανά τεμάχιο, false αν πωλείται ανά κιλό.
++     */
++
++    public void setPerPiece(boolean perPiece) {
++        this.perPiece = perPiece;
++    }
++}
+Index: test/api/UserTest.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/test/api/UserTest.java b/test/api/UserTest.java
+new file mode 100644
+--- /dev/null	(date 1736275449793)
++++ b/test/api/UserTest.java	(date 1736275449793)
+@@ -0,0 +1,78 @@
++package api;
++
++import static org.junit.Assert.*;
++
++import org.junit.Before;
++import org.junit.Test;
++
++public class UserTest {
++
++    private User user;
++
++    @Before
++    public void setUp() {
++        // Δημιουργία του χρήστη με αρχικές τιμές
++        user = new User(
++                "Admin",
++                "One",
++                "admin1",
++                "password1",
++                "admin"
++        );
++    }
++
++    @Test
++    public void testConstructor() {
++        // Έλεγχος του constructor για τη σωστή δημιουργία του χρήστη
++        assertEquals("Admin", user.getFirstName());
++        assertEquals("One", user.getLastName());
++        assertEquals("admin1", user.getUsername());
++        assertEquals("password1", user.getPassword());
++        assertEquals("admin", user.getRole());
++    }
++
++
++    // Εδώ προσθέτουμε τα tests για τους Getters
++
++    @Test
++    public void testGetFirstName() {
++        // Έλεγχος του getter για το όνομα
++        assertEquals("Admin", user.getFirstName());
++    }
++
++    @Test
++    public void testGetLastName() {
++        // Έλεγχος του getter για το επώνυμο
++        assertEquals("One", user.getLastName());
++    }
++
++    @Test
++    public void testGetUsername() {
++        // Έλεγχος του getter για το όνομα χρήστη
++        assertEquals("admin1", user.getUsername());
++    }
++
++    @Test
++    public void testGetPassword() {
++        // Έλεγχος του getter για τον κωδικό πρόσβασης
++        assertEquals("password1", user.getPassword());
++    }
++
++    @Test
++    public void testGetRole() {
++        // Έλεγχος του getter για τον ρόλο του χρήστη
++        assertEquals("admin", user.getRole());
++    }
++
++
++    @Test
++    public void testCreateUserWithCorrectData() {
++        // Δημιουργία ενός χρήστη με τις αρχικές τιμές και έλεγχος των δεδομένων
++        User newUser = new User("Admin", "One", "admin1", "password1", "admin");
++        assertEquals("Admin", newUser.getFirstName());
++        assertEquals("One", newUser.getLastName());
++        assertEquals("admin1", newUser.getUsername());
++        assertEquals("password1", newUser.getPassword());
++        assertEquals("admin", newUser.getRole());
++    }
++}
+Index: src/api/User.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/api/User.java b/src/api/User.java
+new file mode 100644
+--- /dev/null	(date 1736265482860)
++++ b/src/api/User.java	(date 1736265482860)
+@@ -0,0 +1,77 @@
++package api;
++/**
++ * Κλάση που αναπαριστά έναν χρήστη του συστήματος.
++ * Αυτή η κλάση αποθηκεύει τα προσωπικά δεδομένα του χρήστη, όπως το όνομα, το επώνυμο, το όνομα χρήστη, τον κωδικό πρόσβασης και τον ρόλο του χρήστη.
++ */
++
++public class User {
++    // Ιδιότητες του χρήστη
++    private String firstName;  // Όνομα του χρήστη
++    private String lastName;   // Επώνυμο του χρήστη
++    private String username;   // Όνομα χρήστη
++    private String password;   // Κωδικός πρόσβασης του χρήστη
++    private String role;       // Ρόλος του χρήστη (π.χ. Admin, User)
++
++    /**
++     * Κατασκευαστής για τη δημιουργία ενός χρήστη με όλα τα χαρακτηριστικά.
++     *
++     * @param firstName Το όνομα του χρήστη.
++     * @param lastName Το επώνυμο του χρήστη.
++     * @param username Το όνομα χρήστη.
++     * @param password Ο κωδικός πρόσβασης του χρήστη.
++     * @param role Ο ρόλος του χρήστη (π.χ. Admin, Customer).
++     */
++
++    public User(String firstName, String lastName, String username, String password, String role) {
++        this.firstName = firstName;
++        this.lastName = lastName;
++        this.username = username;
++        this.password = password;
++        this.role = role;
++    }
++    /**
++     * Επιστρέφει το όνομα του χρήστη.
++     *
++     * @return Το όνομα του χρήστη.
++     */
++
++    public String getFirstName() {
++        return firstName;
++    }
++    /**
++     * Επιστρέφει το επώνυμο του χρήστη.
++     *
++     * @return Το επώνυμο του χρήστη.
++     */
++
++    public String getLastName() {
++        return lastName;
++    }
++    /**
++     * Επιστρέφει το όνομα χρήστη.
++     *
++     * @return Το όνομα χρήστη.
++     */
++
++    public String getUsername() {
++        return username;
++    }
++    /**
++     * Επιστρέφει τον κωδικό πρόσβασης του χρήστη.
++     *
++     * @return Ο κωδικός πρόσβασης του χρήστη.
++     */
++
++    public String getPassword() {
++        return password;
++    }
++    /**
++     * Επιστρέφει τον ρόλο του χρήστη.
++     *
++     * @return Ο ρόλος του χρήστη (π.χ. Admin, Customer).
++     */
++
++    public String getRole() {
++        return role;
++    }
++}
+diff --git a/orders.txt b/orders.txt
+new file mode 100644

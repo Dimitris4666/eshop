@@ -12,7 +12,7 @@ public class User {
     private String password;   // Κωδικός πρόσβασης του χρήστη
     private String role;       // Ρόλος του χρήστη (π.χ. Admin, User)
 
-    /**
+     /**
      * Κατασκευαστής για τη δημιουργία ενός χρήστη με όλα τα χαρακτηριστικά.
      *
      * @param firstName Το όνομα του χρήστη.

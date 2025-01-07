@@ -17,7 +17,7 @@ public class AdminFrame extends JFrame {
         setSize(400, 300);
         setLayout(new FlowLayout());
 
-        // Κουμπί καταχώρησης νέου προϊόντος
+         // Κουμπί καταχώρησης νέου προϊόντος
         JButton addProductButton = new JButton("Καταχώρηση Νέου Προϊόντος");
         addProductButton.addActionListener(new ActionListener() {
             @Override

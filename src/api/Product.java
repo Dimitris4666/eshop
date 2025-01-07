@@ -41,7 +41,7 @@ public class Product {
         this.quantity = quantity;
         this.perPiece = perPiece;
 
-    }
+     }
 
     // Getters
     /**
