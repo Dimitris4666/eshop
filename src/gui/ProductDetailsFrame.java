@@ -85,6 +85,6 @@ public class ProductDetailsFrame extends JFrame {
 
     // Εναλλακτική μέθοδος για να ανοίξεις το ProductDetailsFrame χωρίς singleton
     //public static void showProductDetails(Product product, UserManager userManager, ProductManager productManager) {
-    // new ProductDetailsFrame(product, userManager, productManager);  // Απλά ανοίγεις το παράθυρο χωρίς singleton
+       // new ProductDetailsFrame(product, userManager, productManager);  // Απλά ανοίγεις το παράθυρο χωρίς singleton
     //}
 }

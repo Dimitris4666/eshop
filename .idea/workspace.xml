@@ -5,16 +5,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/mostorders.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/orders.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/products.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/Product.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/ProductManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/api/UserManager.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/gui/AdminFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/CartFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/CartManagementFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/CustomerFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/HistoryViewFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/LoginFrame.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/gui/ProductDetailsFrame.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/gui/ProductEditFrame.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/gui/ProductEntryFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/QuantityChangeFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/RegisterFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/SearchProductFrame.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/gui/SearchResultsFrame.java" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/src/gui/StatsFrame.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/api/ProductManagerTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/api/ProductTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test/api/UserManagerTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/api/TODELETE.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/gui/TODELETE.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/api/TestTODELETE.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,60 +43,71 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="JUnit4 Test Class" />
         <option value="Class" />
+        <option value="JUnit4 Test Class" />
       </list>
+    </option>
+  </component>
+  <component name="Git.Pull.Settings">
+    <option name="OPTIONS">
+      <set>
+        <option value="REBASE" />
+      </set>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory">{
-  &quot;lastFilter&quot;: {
-    &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;giatasf&quot;
-  }
-}</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/auth-csd-oop-2024/mymarket-4666-4670.git&quot;,
-    &quot;accountId&quot;: &quot;76bdd0a7-1bdf-4be9-acad-a3a7f60233f2&quot;
-  }
-}</component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 1
-}</component>
   <component name="ProjectId" id="2XVC4ip36KyWLXXhPKCRj0t46sa" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,
-    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
-    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Downloaded.Files.Path.Enabled": "true",
+    "JUnit.All in MyMarket.executor": "Run",
+    "Repository.Attach.Annotations": "false",
+    "Repository.Attach.JavaDocs": "false",
+    "Repository.Attach.Sources": "false",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit4",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4": "",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/User/IdeaProjects/mymarket-4666-4670/src"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\User\IdeaProjects\mymarket-4666-4670\src" />
+    </key>
     <key name="CreateTestDialog.Recents.Supers">
       <recent name="" />
     </key>
     <key name="CreateTestDialog.RecentsKey">
+      <recent name="api" />
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.All in MyMarket">
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="gui.Main" />
+      <module name="MyMarket" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="gui.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="All in MyMarket" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="MyMarket" />
       <option name="PACKAGE_NAME" value="" />
@@ -89,6 +119,7 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.All in MyMarket" />
+        <item itemvalue="Application.Main" />
       </list>
     </recent_temporary>
   </component>
