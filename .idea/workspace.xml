@@ -4,36 +4,48 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/mostorders.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/orders.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/products.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/Product.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/ProductManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/api/UserManager.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/AdminFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/CartFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/CartManagementFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/CustomerFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/HistoryViewFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/LoginFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/ProductDetailsFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/ProductEditFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/ProductEntryFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/QuantityChangeFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/RegisterFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/SearchProductFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/SearchResultsFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/gui/StatsFrame.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/api/ProductManagerTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/api/ProductTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test/api/UserManagerTest.java" afterDir="false" />
+    <list default="true" id="4962100c-d0a3-448f-8930-2e998309a824" name="Changes" comment="update2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/api/TODELETE.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/gui/TODELETE.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/api/TestTODELETE.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/api/Product.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/api/Product.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/api/ProductManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/api/ProductManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/api/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/api/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/api/UserManager.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/api/UserManager.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/AdminFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/CartFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/CartFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/CartManagementFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/CartManagementFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/CustomerFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/CustomerFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/HistoryViewFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/HistoryViewFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/LoginFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/LoginFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/LoginFrame$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/LoginFrame$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/LoginFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/LoginFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/Main.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductDetailsFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductDetailsFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEditFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/ProductEntryFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/QuantityChangeFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/QuantityChangeFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/RegisterFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/RegisterFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/RegisterFrame$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/RegisterFrame$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/RegisterFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/RegisterFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame$3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame$3.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchProductFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchResultsFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/SearchResultsFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/MyMarket/gui/StatsFrame.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/MyMarket/gui/StatsFrame.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/MyMarket/api/ProductManagerTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/MyMarket/api/ProductManagerTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/MyMarket/api/ProductTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/MyMarket/api/ProductTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/MyMarket/api/UserManagerTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/MyMarket/api/UserManagerTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/MyMarket/api/UserTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/test/MyMarket/api/UserTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/products1.txt" beforeDir="false" afterPath="$PROJECT_DIR$/products1.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,31 +69,48 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Dimitris4666&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/auth-csd-oop-2024/mymarket-4666-4670.git&quot;,
+    &quot;accountId&quot;: &quot;cdfab418-ee4b-4600-b0cf-2869b9b55f53&quot;
+  }
+}</component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="2XVC4ip36KyWLXXhPKCRj0t46sa" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "Downloaded.Files.Path.Enabled": "true",
-    "JUnit.All in MyMarket.executor": "Run",
-    "Repository.Attach.Annotations": "false",
-    "Repository.Attach.JavaDocs": "false",
-    "Repository.Attach.Sources": "false",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit4",
-    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4": "",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/User/IdeaProjects/mymarket-4666-4670/src"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;Downloaded.Files.Path.Enabled&quot;: &quot;true&quot;,
+    &quot;JUnit.All in MyMarket.executor&quot;: &quot;Run&quot;,
+    &quot;Repository.Attach.Annotations&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.JavaDocs&quot;: &quot;false&quot;,
+    &quot;Repository.Attach.Sources&quot;: &quot;false&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit4&quot;,
+    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit4&quot;: &quot;&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/User/IdeaProjects/mymarket-4666-4670/src&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\User\IdeaProjects\mymarket-4666-4670\src" />
@@ -94,7 +123,7 @@
       <recent name="" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.All in MyMarket">
+  <component name="RunManager" selected="Application.Main">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="gui.Main" />
       <module name="MyMarket" />
@@ -118,8 +147,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.All in MyMarket" />
         <item itemvalue="Application.Main" />
+        <item itemvalue="JUnit.All in MyMarket" />
       </list>
     </recent_temporary>
   </component>
@@ -132,6 +161,23 @@
       <option name="presentableId" value="Default" />
       <updated>1698704670560</updated>
     </task>
+    <task id="LOCAL-00001" summary="update">
+      <option name="closed" value="true" />
+      <created>1736288058379</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1736288058379</updated>
+    </task>
+    <task id="LOCAL-00002" summary="update2">
+      <option name="closed" value="true" />
+      <created>1736288190026</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1736288190026</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -144,5 +190,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="update" />
+    <MESSAGE value="update2" />
+    <option name="LAST_COMMIT_MESSAGE" value="update2" />
   </component>
 </project>
